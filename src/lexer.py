@@ -95,9 +95,6 @@ class Lexer:
                 self.on_token(result)
             return result
 
-    # snake_case alias for Python convention
-    get_next_token = getNextToken
-
     def tokenize(self) -> tuple[list[Token], list[LexicalError], SymbolTable]:
         """Consumes the entire source until EOF and returns (tokens, errors, symbol_table)."""
         while True:
