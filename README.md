@@ -1,6 +1,9 @@
-# Mini Java Compiler (Phase 01: Lexical Analysis)
+# Mini Java Compiler (Phases 01–03)
 
-CSCI415 - Compiler Design project. A lexical analyzer (scanner) built from scratch for Mini Java.
+CSCI415 - Compiler Design project. A complete Mini Java compiler front-end built from scratch in Python (Standard Library only):
+- **Phase 01 (Done):** Lexical Analysis (Scanner + Symbol Table)
+- **Phase 02 (Active — Due Dec 20, 2026):** Syntax Analysis (Recursive Descent Parser + Parse Tree + Panic-Mode Recovery)
+- **Phase 03 (Active — Due Dec 20, 2026):** Semantic Analysis (Scoped Symbol Table + Type/Scope/Return Checks + Annotated Parse Tree)
 
 ---
 
@@ -155,14 +158,68 @@ Abstract interface to traverse the source code character by character:
 
 ---
 
-## Team Tasks
+## Task Roadmap & To-Do Checklist (For Humans & AI Agents)
 
-- **Task 1:** Setup & Contracts (Karim) - *Done*
-- **Task 2:** Cursor & Comments (Karim) - *Done*
-- **Task 3:** Words, Numbers & Strings (Mahmoud) - *Done*
-- **Task 4:** Delimiters & Operators (Ali) - *Done*
-- **Task 5:** Symbol Table (Ahmed) - *Done*
-- **Task 6:** CLI Driver & Formatter (Omar) - *Done*
-- **Task 7:** Pipeline Integration (Karim) - *Done*
-- **Task 8:** Testing & Bug Fixing (Mahmoud) - *Done*
-- **Task 9:** Final Report & Submission (Omar) - *Done*
+> **Status Sync Rule:** Whenever a task is finished and tested, **both humans and AI agents MUST mark its checkbox `- [ ]` → `- [x]` below AND flip its status from `TODO` to `DONE` in `AGENTS.md` (Section 6).**
+> Tasks are sorted in strict dependency order. Tasks inside the same **Parallel Wave** touch different files and can be implemented **at the same time** with zero merge conflicts.
+
+### Phase 01 — Lexical Analysis (Completed)
+- [x] **P1-1:** Setup & Frozen Contracts — **Karim Bassem**
+- [x] **P1-2:** Cursor & Comments Engine — **Karim Bassem**
+- [x] **P1-3:** Words, Numbers & Strings Scanners — **Mahmoud Farag**
+- [x] **P1-4:** Delimiters & Operators Scanner — **Ali Essam**
+- [x] **P1-5:** Hash-Table Symbol Table — **Ahmed Shalaby**
+- [x] **P1-6:** CLI Driver & Output Formatter — **Omar Walid**
+- [x] **P1-7:** Lexer Pipeline Integration — **Karim Bassem**
+- [x] **P1-8:** Verification & QA — **Mahmoud Farag**
+- [x] **P1-9:** Phase 01 Report & Submission — **Omar Walid**
+
+---
+
+### Phase 02 — Syntax Analysis (Due Dec 20, 2026)
+
+#### Wave 1 — Must Be Done First (Unblocks All Phase 02 Tasks)
+- [ ] **P2-1:** Frozen Parse Tree / Error Contracts & Core Parser Engine — **Karim Bassem** *(Depends on: Phase 01)*
+  - Files: `src/parse_tree.py`, `src/errors.py`, `src/parser.py`, `tests/test_p2_core.py`
+  - Scope: `ParseNode`, `LeafNode`, `ParseError`, `SemanticError`, base `Parser` + `synchronize()`, `Program`, `ClassDecl`, `Member`, `FieldDecl`, `MethodDecl`, `Type`, `ParamList`, `parse(source)`.
+
+#### Wave 2 — Can Run in Parallel (Start Immediately After `P2-1` Merges)
+- [ ] **P2-2:** Statements & Control Flow Parser + Recovery — **Mahmoud Farag** *(Depends on: `P2-1` | Parallel with `P2-3`, `P2-4`)*
+  - Files: `src/parser_statements.py`, `tests/test_p2_statements.py`
+  - Scope: `Block`, `StmtList`, `Statement`, `VarDecl`, `AssignStmt` (`x = e`, `a[i] = e`), `ExprStmt`, `ReturnStmt`, `IfStmt` (dangling-else), `WhileStmt`, `ForStmt` (`ForInit`/`ForUpdate`), statement-level panic-mode recovery.
+- [ ] **P2-3:** Expression Parser (Precedence, Calls & Arrays) — **Ali Essam** *(Depends on: `P2-1` | Parallel with `P2-2`, `P2-4`)*
+  - Files: `src/parser_expressions.py`, `tests/test_p2_expressions.py`
+  - Scope: Left-recursion-free `Comparison` (`LOGOP`), `Additive` (`+`/`-`), `Multiplicative` (`*`/`/`), `Unary` (`+`/`-`), `Postfix` (calls, `.` member, `a[i]`), `ArgList`, `Primary` (incl. `boolean` vs `true`/`false` lexeme check).
+- [ ] **P2-4:** Parse Tree Formatter & CLI `--phase` Mode — **Ahmed Shalaby** *(Depends on: `P2-1` | Parallel with `P2-2`, `P2-3`)*
+  - Files: `src/parse_formatter.py`, `src/main.py`, `tests/test_p2_formatter.py`
+  - Scope: `format_parse_tree()`, `format_parse_output()` (`Syntax Analysis Successful.` or errors), add `--phase lex|parse|semantic` to `src/main.py` without breaking Phase 01 tests.
+
+#### Wave 3 — Phase 02 QA, Report & Submission (Start Drafting Anytime; Final Run After `P2-2`, `P2-3`, `P2-4`)
+- [ ] **P2-5:** Phase 02 Test Programs, Verification & Brief Report — **Omar Walid** *(Depends on: `P2-2`, `P2-3`, `P2-4` | Can run in parallel with `P3-1`)*
+  - Files: `tests/phase2_programs.txt`, `tests/verify_phase2.py`, `docs/report_phase2.html`, `report_phase2.pdf`
+  - Scope: Valid + syntax-error test suite, end-to-end verification, 1–2 page Phase 02 report, and `phase02-submission.zip`.
+
+---
+
+### Phase 03 — Semantic Analysis (Due Dec 20, 2026)
+
+#### Wave 4 — Must Be Done Before Other Phase 03 Tasks (Can Run in Parallel with `P2-5`)
+- [ ] **P3-1:** Scoped Symbol Table & Pass 1 / Orchestrator — **Karim Bassem** *(Depends on: `P2-1` | Can start right after Phase 02 parser merges)*
+  - Files: `src/scoped_symbol_table.py`, `src/semantic_analyzer.py`, `tests/test_p3_scopes.py`
+  - Scope: `SemanticSymbol`, `Scope`, `ScopedSymbolTable` (scope archiving in `all_scopes`, field shadowing vs same-method redeclaration, method signatures), `is_assignable()`, `ERROR_TYPE`, Pass 1 registration, `public static void main` check.
+
+#### Wave 5 — Can Run in Parallel (Start Immediately After `P3-1` Merges)
+- [ ] **P3-2:** Expression Type Checker, `+` String Concat & Tree Annotator — **Mahmoud Farag** *(Depends on: `P3-1` | Parallel with `P3-3`, `P3-4`)*
+  - Files: `src/semantic_types.py`, `tests/test_p3_types.py`
+  - Scope: Literal typing (`int`, `float`, `String`, single-char `char`, `boolean`), `MATHOP` + `+` String concatenation, `LOGOP`, unary `+/-`, array indexing, method call arg checking, `ERROR_TYPE` propagation, annotating `inferred_type` & `symbol_ref` on nodes.
+- [ ] **P3-3:** Statement Semantics, Return-Path Analysis & Full Integration — **Ali Essam** *(Depends on: `P3-1` | Parallel with `P3-2`, `P3-4`)*
+  - Files: `src/semantic_statements.py`, `tests/test_p3_statements.py`
+  - Scope: `VarDecl`/`AssignStmt` compatibility, `boolean` conditions (`if`/`while`/`for`), isolated `for`-loop scope, `ReturnStmt` checks (`void` vs non-`void`), definite-return path analysis, full `analyze(source)` integration.
+- [ ] **P3-4:** Symbol Table Dump & Annotated Parse Tree Formatter — **Ahmed Shalaby** *(Depends on: `P3-1` | Parallel with `P3-2`, `P3-3`)*
+  - Files: `src/semantic_formatter.py`, `src/main.py`, `tests/test_p3_formatter.py`
+  - Scope: `format_scoped_symbol_table()` (all archived scopes), `format_annotated_tree()` (`[type=...]` and `[ref=...]`), `format_semantic_output()` (`Semantic Analysis Successful. Program is valid.` or errors), wire `--phase semantic`.
+
+#### Wave 6 — Final Phase 03 QA, Report & Submission (After `P3-2`, `P3-3`, `P3-4`)
+- [ ] **P3-5:** Phase 03 Test Programs, Verification & Brief Report — **Omar Walid** *(Depends on: `P3-2`, `P3-3`, `P3-4`)*
+  - Files: `tests/phase3_programs.txt`, `tests/verify_phase3.py`, `docs/report_phase3.html`, `report_phase3.pdf`
+  - Scope: Valid + error test suite covering every semantic rule (incl. PDF Page 4 sample), end-to-end verification, 1–2 page Phase 03 report (documenting `+` String concat), and `phase03-submission.zip`.
