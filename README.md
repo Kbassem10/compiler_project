@@ -14,7 +14,9 @@ compiler_project/
 ├── src/
 │   ├── token_type.py   # Enum of all 31 token types
 │   ├── token.py        # Token class (type, lexeme, line, column)
-│   ├── errors.py       # LexicalError class (message, line, column)
+│   ├── errors.py       # LexicalError, ParseError, SemanticError classes
+│   ├── parse_tree.py   # ParseNode & LeafNode (Phase 02/03 tree)
+│   ├── parser.py       # P2-1 core recursive descent parser & parse(source)
 │   ├── cursor.py       # SourceCursor interface & FileCursor / StringCursor
 │   ├── conventions.py  # Keywords, operators, and delimiters maps
 │   ├── scanners.py     # Task 3 word, number & string sub-scanners
@@ -33,7 +35,8 @@ compiler_project/
 │   ├── test_task4.py     # Task 4 operators & delimiters test suite
 │   ├── test_task5.py     # Task 5 symbol table test suite
 │   ├── test_task6.py     # Task 6 CLI & formatter test suite
-│   └── test_task7.py     # Task 7 lexer pipeline integration test suite
+│   ├── test_task7.py     # Task 7 lexer pipeline integration test suite
+│   └── test_p2_core.py   # P2-1 core parser test suite
 ├── report.pdf          # Phase 01 report (2 pages)
 ├── README.md
 ├── docs/               # Notes + report source (repo only, not in the submission zip)
@@ -179,7 +182,7 @@ Abstract interface to traverse the source code character by character:
 ### Phase 02 — Syntax Analysis (Due Dec 20, 2026)
 
 #### Wave 1 — Must Be Done First (Unblocks All Phase 02 Tasks)
-- [ ] **P2-1:** Frozen Parse Tree / Error Contracts & Core Parser Engine — **Karim Bassem** *(Depends on: Phase 01)*
+- [x] **P2-1:** Frozen Parse Tree / Error Contracts & Core Parser Engine — **Karim Bassem** *(Depends on: Phase 01)*
   - Files: `src/parse_tree.py`, `src/errors.py`, `src/parser.py`, `tests/test_p2_core.py`
   - Scope: `ParseNode`, `LeafNode`, `ParseError`, `SemanticError`, base `Parser` + `synchronize()`, `Program`, `ClassDecl`, `Member`, `FieldDecl`, `MethodDecl`, `Type`, `ParamList`, `parse(source)`.
 
