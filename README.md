@@ -187,7 +187,7 @@ Abstract interface to traverse the source code character by character:
   - Scope: `ParseNode`, `LeafNode`, `ParseError`, `SemanticError`, base `Parser` + `synchronize()`, `Program`, `ClassDecl`, `Member`, `FieldDecl`, `MethodDecl`, `Type`, `ParamList`, `parse(source)`.
 
 #### Wave 2 — Can Run in Parallel (Start Immediately After `P2-1` Merges)
-- [ ] **P2-2:** Statements & Control Flow Parser + Recovery — **Mahmoud Farag** *(Depends on: `P2-1` | Parallel with `P2-3`, `P2-4`)*
+- [x] **P2-2:** Statements & Control Flow Parser + Recovery — **Mahmoud Farag** *(Depends on: `P2-1` | Parallel with `P2-3`, `P2-4`)*
   - Files: `src/parser_statements.py`, `tests/test_p2_statements.py`
   - Scope: `Block`, `StmtList`, `Statement`, `VarDecl`, `AssignStmt` (`x = e`, `a[i] = e`), `ExprStmt`, `ReturnStmt`, `IfStmt` (dangling-else), `WhileStmt`, `ForStmt` (`ForInit`/`ForUpdate`), statement-level panic-mode recovery.
 - [ ] **P2-3:** Expression Parser (Precedence, Calls & Arrays) — **Ali Essam** *(Depends on: `P2-1` | Parallel with `P2-2`, `P2-4`)*
