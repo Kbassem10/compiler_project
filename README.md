@@ -17,6 +17,8 @@ compiler_project/
 │   ├── errors.py       # LexicalError, ParseError, SemanticError classes
 │   ├── parse_tree.py   # ParseNode & LeafNode (Phase 02/03 tree)
 │   ├── parser.py       # P2-1 core recursive descent parser & parse(source)
+│   ├── parser_statements.py  # P2-2 statements & control flow parser
+│   ├── parser_expressions.py # P2-3 expression parser (precedence, calls, arrays)
 │   ├── cursor.py       # SourceCursor interface & FileCursor / StringCursor
 │   ├── conventions.py  # Keywords, operators, and delimiters maps
 │   ├── scanners.py     # Task 3 word, number & string sub-scanners
@@ -36,7 +38,9 @@ compiler_project/
 │   ├── test_task5.py     # Task 5 symbol table test suite
 │   ├── test_task6.py     # Task 6 CLI & formatter test suite
 │   ├── test_task7.py     # Task 7 lexer pipeline integration test suite
-│   └── test_p2_core.py   # P2-1 core parser test suite
+│   ├── test_p2_core.py   # P2-1 core parser test suite
+│   ├── test_p2_statements.py  # P2-2 statement parser test suite
+│   └── test_p2_expressions.py # P2-3 expression parser test suite
 ├── report.pdf          # Phase 01 report (2 pages)
 ├── README.md
 ├── docs/               # Notes + report source (repo only, not in the submission zip)
@@ -74,6 +78,9 @@ python -X utf8 tests/test_task4.py
 python -X utf8 tests/test_task5.py
 python -X utf8 tests/test_task6.py
 python -X utf8 tests/test_task7.py
+python -X utf8 tests/test_p2_core.py
+python -X utf8 tests/test_p2_statements.py
+python -X utf8 tests/test_p2_expressions.py
 
 # Check every program in tests/test_programs.txt against tests/expected/
 python tests/verify.py
@@ -190,7 +197,7 @@ Abstract interface to traverse the source code character by character:
 - [x] **P2-2:** Statements & Control Flow Parser + Recovery — **Mahmoud Farag** *(Depends on: `P2-1` | Parallel with `P2-3`, `P2-4`)*
   - Files: `src/parser_statements.py`, `tests/test_p2_statements.py`
   - Scope: `Block`, `StmtList`, `Statement`, `VarDecl`, `AssignStmt` (`x = e`, `a[i] = e`), `ExprStmt`, `ReturnStmt`, `IfStmt` (dangling-else), `WhileStmt`, `ForStmt` (`ForInit`/`ForUpdate`), statement-level panic-mode recovery.
-- [ ] **P2-3:** Expression Parser (Precedence, Calls & Arrays) — **Ali Essam** *(Depends on: `P2-1` | Parallel with `P2-2`, `P2-4`)*
+- [x] **P2-3:** Expression Parser (Precedence, Calls & Arrays) — **Ali Essam** *(Depends on: `P2-1` | Parallel with `P2-2`, `P2-4`)*
   - Files: `src/parser_expressions.py`, `tests/test_p2_expressions.py`
   - Scope: Left-recursion-free `Comparison` (`LOGOP`), `Additive` (`+`/`-`), `Multiplicative` (`*`/`/`), `Unary` (`+`/`-`), `Postfix` (calls, `.` member, `a[i]`), `ArgList`, `Primary` (incl. `boolean` vs `true`/`false` lexeme check).
 - [ ] **P2-4:** Parse Tree Formatter & CLI `--phase` Mode — **Ahmed Shalaby** *(Depends on: `P2-1` | Parallel with `P2-2`, `P2-3`)*
