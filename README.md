@@ -164,7 +164,7 @@ Abstract interface to traverse the source code character by character:
 - **Omar Walid Khalafallah** (ID: `231000554`)
 - **Ahmed Khaled Shalaby** (ID: `231000514`)
 - **Mahmoud Farag** (ID: `231002115`)
-- **Ali Essam** (ID: `231001040`)
+- **Ali Essam Ali** (ID: `231001040`)
 
 ---
 
@@ -200,7 +200,7 @@ Abstract interface to traverse the source code character by character:
 - [x] **P2-3:** Expression Parser (Precedence, Calls & Arrays) — **Ali Essam** *(Depends on: `P2-1` | Parallel with `P2-2`, `P2-4`)*
   - Files: `src/parser_expressions.py`, `tests/test_p2_expressions.py`
   - Scope: Left-recursion-free `Comparison` (`LOGOP`), `Additive` (`+`/`-`), `Multiplicative` (`*`/`/`), `Unary` (`+`/`-`), `Postfix` (calls, `.` member, `a[i]`), `ArgList`, `Primary` (incl. `boolean` vs `true`/`false` lexeme check).
-- [ ] **P2-4:** Parse Tree Formatter & CLI `--phase` Mode — **Ahmed Shalaby** *(Depends on: `P2-1` | Parallel with `P2-2`, `P2-3`)*
+- [x] **P2-4:** Parse Tree Formatter & CLI `--phase` Mode — **Ahmed Shalaby** *(Depends on: `P2-1` | Parallel with `P2-2`, `P2-3`)*
   - Files: `src/parse_formatter.py`, `src/main.py`, `tests/test_p2_formatter.py`
   - Scope: `format_parse_tree()`, `format_parse_output()` (`Syntax Analysis Successful.` or errors), add `--phase lex|parse|semantic` to `src/main.py` without breaking Phase 01 tests.
 
