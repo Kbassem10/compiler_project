@@ -1,0 +1,212 @@
+Semantic Analysis Successful. Program is valid.
+
+Symbol Table
+Scope: global (global)
+  Name: Expressions, Kind: class, Type: Expressions, Scope: global, Location: 1:7
+Scope: class:Expressions (class, parent: global)
+  Name: main, Kind: method, Type: void, Params: (String[]), Returns: void, Scope: class:Expressions, Location: 2:24
+Scope: method:Expressions.main (method, parent: class:Expressions)
+  Name: args, Kind: parameter, Type: String[], Scope: method:Expressions.main, Location: 2:38
+  Name: n, Kind: variable, Type: int, Scope: method:Expressions.main, Location: 3:13
+  Name: f, Kind: variable, Type: float, Scope: method:Expressions.main, Location: 4:15
+  Name: total, Kind: variable, Type: float, Scope: method:Expressions.main, Location: 5:15
+  Name: nl, Kind: variable, Type: char, Scope: method:Expressions.main, Location: 6:14
+  Name: ok, Kind: variable, Type: boolean, Scope: method:Expressions.main, Location: 7:17
+  Name: msg, Kind: variable, Type: String, Scope: method:Expressions.main, Location: 8:16
+  Name: same, Kind: variable, Type: boolean, Scope: method:Expressions.main, Location: 9:17
+
+Annotated Parse Tree
+Program
+  ClassDecl
+    CLASS "class" (1:1)
+    IDENTIFIER "Expressions" (1:7) [type=Expressions] [ref=global:Expressions@1:7]
+    LCUR "{" (1:19)
+    MemberList
+      Member
+        MethodDecl [type=void]
+          Modifiers
+            PUBLIC "public" (2:5)
+            STATIC "static" (2:12)
+          ReturnType
+            VOID "void" (2:19)
+          MethodName
+            MAIN "main" (2:24) [type=void] [ref=class:Expressions:main@2:24]
+          LPAR "(" (2:28)
+          ParamList
+            Param [type=String[]]
+              Type
+                BaseType
+                  STRING_TYPE "String" (2:29)
+                LSQU "[" (2:35)
+                RSQU "]" (2:36)
+              IDENTIFIER "args" (2:38) [type=String[]] [ref=method:Expressions.main:args@2:38]
+          RPAR ")" (2:42)
+          Block
+            LCUR "{" (2:44)
+            StmtList
+              Statement
+                VarDecl [type=int]
+                  Type
+                    BaseType
+                      INT "int" (3:9)
+                  IDENTIFIER "n" (3:13) [type=int] [ref=method:Expressions.main:n@3:13]
+                  ASSIGN "=" (3:15)
+                  Expression [type=int]
+                    Comparison [type=int]
+                      Additive [type=int]
+                        Multiplicative [type=int]
+                          Unary [type=int]
+                            Postfix [type=int]
+                              Primary [type=int]
+                                NUMBER "5" (3:17) [type=int]
+                SEMICOLON ";" (3:18)
+              Statement
+                VarDecl [type=float]
+                  Type
+                    BaseType
+                      FLOAT "float" (4:9)
+                  IDENTIFIER "f" (4:15) [type=float] [ref=method:Expressions.main:f@4:15]
+                  ASSIGN "=" (4:17)
+                  Expression [type=int]
+                    Comparison [type=int]
+                      Additive [type=int]
+                        Multiplicative [type=int]
+                          Unary [type=int]
+                            Postfix [type=int]
+                              Primary [type=int] [ref=method:Expressions.main:n@3:13]
+                                IDENTIFIER "n" (4:19) [type=int] [ref=method:Expressions.main:n@3:13]
+                SEMICOLON ";" (4:20)
+              Statement
+                VarDecl [type=float]
+                  Type
+                    BaseType
+                      FLOAT "float" (5:9)
+                  IDENTIFIER "total" (5:15) [type=float] [ref=method:Expressions.main:total@5:15]
+                  ASSIGN "=" (5:21)
+                  Expression [type=float]
+                    Comparison [type=float]
+                      Additive [type=float]
+                        Multiplicative [type=int]
+                          Unary [type=int]
+                            MATHOP "-" (5:23)
+                            Unary [type=int]
+                              Postfix [type=int]
+                                Primary [type=int] [ref=method:Expressions.main:n@3:13]
+                                  IDENTIFIER "n" (5:24) [type=int] [ref=method:Expressions.main:n@3:13]
+                        MATHOP "+" (5:26)
+                        Multiplicative [type=float]
+                          Unary [type=float]
+                            Postfix [type=float]
+                              Primary [type=float] [ref=method:Expressions.main:f@4:15]
+                                IDENTIFIER "f" (5:28) [type=float] [ref=method:Expressions.main:f@4:15]
+                          MATHOP "*" (5:30)
+                          Unary [type=int]
+                            Postfix [type=int]
+                              Primary [type=int]
+                                NUMBER "2" (5:32) [type=int]
+                SEMICOLON ";" (5:33)
+              Statement
+                VarDecl [type=char]
+                  Type
+                    BaseType
+                      CHAR "char" (6:9)
+                  IDENTIFIER "nl" (6:14) [type=char] [ref=method:Expressions.main:nl@6:14]
+                  ASSIGN "=" (6:17)
+                  Expression [type=char]
+                    Comparison [type=char]
+                      Additive [type=char]
+                        Multiplicative [type=char]
+                          Unary [type=char]
+                            Postfix [type=char]
+                              Primary [type=char]
+                                STRING "'\n'" (6:19) [type=char]
+                SEMICOLON ";" (6:23)
+              Statement
+                VarDecl [type=boolean]
+                  Type
+                    BaseType
+                      BOOLEAN "boolean" (7:9)
+                  IDENTIFIER "ok" (7:17) [type=boolean] [ref=method:Expressions.main:ok@7:17]
+                  ASSIGN "=" (7:20)
+                  Expression [type=boolean]
+                    Comparison [type=boolean]
+                      Additive [type=float]
+                        Multiplicative [type=float]
+                          Unary [type=float]
+                            Postfix [type=float]
+                              Primary [type=float] [ref=method:Expressions.main:total@5:15]
+                                IDENTIFIER "total" (7:22) [type=float] [ref=method:Expressions.main:total@5:15]
+                      LOGOP ">" (7:28)
+                      Additive [type=int]
+                        Multiplicative [type=int]
+                          Unary [type=int]
+                            Postfix [type=int]
+                              Primary [type=int]
+                                NUMBER "0" (7:30) [type=int]
+                SEMICOLON ";" (7:31)
+              Statement
+                VarDecl [type=String]
+                  Type
+                    BaseType
+                      STRING_TYPE "String" (8:9)
+                  IDENTIFIER "msg" (8:16) [type=String] [ref=method:Expressions.main:msg@8:16]
+                  ASSIGN "=" (8:20)
+                  Expression [type=String]
+                    Comparison [type=String]
+                      Additive [type=String]
+                        Multiplicative [type=String]
+                          Unary [type=String]
+                            Postfix [type=String]
+                              Primary [type=String]
+                                STRING ""total="" (8:22) [type=String]
+                        MATHOP "+" (8:31)
+                        Multiplicative [type=float]
+                          Unary [type=float]
+                            Postfix [type=float]
+                              Primary [type=float] [ref=method:Expressions.main:total@5:15]
+                                IDENTIFIER "total" (8:33) [type=float] [ref=method:Expressions.main:total@5:15]
+                        MATHOP "+" (8:39)
+                        Multiplicative [type=String]
+                          Unary [type=String]
+                            Postfix [type=String]
+                              Primary [type=String]
+                                STRING "", ok="" (8:41) [type=String]
+                        MATHOP "+" (8:49)
+                        Multiplicative [type=boolean]
+                          Unary [type=boolean]
+                            Postfix [type=boolean]
+                              Primary [type=boolean] [ref=method:Expressions.main:ok@7:17]
+                                IDENTIFIER "ok" (8:51) [type=boolean] [ref=method:Expressions.main:ok@7:17]
+                        MATHOP "+" (8:54)
+                        Multiplicative [type=char]
+                          Unary [type=char]
+                            Postfix [type=char]
+                              Primary [type=char] [ref=method:Expressions.main:nl@6:14]
+                                IDENTIFIER "nl" (8:56) [type=char] [ref=method:Expressions.main:nl@6:14]
+                SEMICOLON ";" (8:58)
+              Statement
+                VarDecl [type=boolean]
+                  Type
+                    BaseType
+                      BOOLEAN "boolean" (9:9)
+                  IDENTIFIER "same" (9:17) [type=boolean] [ref=method:Expressions.main:same@9:17]
+                  ASSIGN "=" (9:22)
+                  Expression [type=boolean]
+                    Comparison [type=boolean]
+                      Additive [type=String]
+                        Multiplicative [type=String]
+                          Unary [type=String]
+                            Postfix [type=String]
+                              Primary [type=String] [ref=method:Expressions.main:msg@8:16]
+                                IDENTIFIER "msg" (9:24) [type=String] [ref=method:Expressions.main:msg@8:16]
+                      LOGOP "==" (9:28)
+                      Additive [type=String]
+                        Multiplicative [type=String]
+                          Unary [type=String]
+                            Postfix [type=String]
+                              Primary [type=String]
+                                STRING ""done"" (9:31) [type=String]
+                SEMICOLON ";" (9:37)
+            RCUR "}" (10:5)
+    RCUR "}" (11:1)
+  EOF "" (12:1)

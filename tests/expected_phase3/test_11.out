@@ -1,0 +1,4 @@
+Semantic Error: Void method 'main' cannot return a value at line 3, column 9.
+Semantic Error: Return type mismatch in method 'wrongType' at line 7, column 9. Expected 'int', but got 'String'.
+Semantic Error: Missing return value in method 'bareReturn' expecting 'int' at line 11, column 9.
+Semantic Error: Method 'missingPath' with return type 'int' must return a value on all control-flow paths at line 14, column 16.

@@ -3,7 +3,7 @@
 CSCI415 - Compiler Design project. A complete Mini Java compiler front-end built from scratch in Python (Standard Library only):
 - **Phase 01 (Done):** Lexical Analysis (Scanner + Symbol Table)
 - **Phase 02 (DONE):** Syntax Analysis (Recursive Descent Parser + Parse Tree + Panic-Mode Recovery)
-- **Phase 03 (Active — Due Dec 20, 2026):** Semantic Analysis (Scoped Symbol Table + Type/Scope/Return Checks + Annotated Parse Tree)
+- **Phase 03 (DONE):** Semantic Analysis (Scoped Symbol Table + Type/Scope/Return Checks + Annotated Parse Tree)
 
 ---
 
@@ -51,8 +51,16 @@ compiler_project/
 │   ├── test_p3_scopes.py      # P3-1 scoped symbol table & Pass 1 test suite
 │   ├── test_p3_types.py       # P3-2 expression type checker & annotator test suite
 │   ├── test_p3_statements.py  # P3-3 statement semantics & return-path test suite
-│   └── test_p3_formatter.py   # P3-4 semantic formatter & CLI test suite
+│   ├── test_p3_formatter.py   # P3-4 semantic formatter & CLI test suite
+│   ├── phase2_programs.txt    # P2-5 Phase 02 golden test programs
+│   ├── expected_phase2/       # P2-5 expected Phase 02 outputs
+│   ├── verify_phase2.py       # P2-5 Phase 02 golden verifier
+│   ├── phase3_programs.txt    # P3-5 Phase 03 golden test programs
+│   ├── expected_phase3/       # P3-5 expected Phase 03 outputs
+│   └── verify_phase3.py       # P3-5 Phase 03 golden verifier
 ├── report.pdf          # Phase 01 report (2 pages)
+├── report_phase2.pdf   # Phase 02 report (2 pages)
+├── report_phase3.pdf   # Phase 03 report (1 page)
 ├── README.md
 ├── docs/               # Notes + report source (repo only, not in the submission zip)
 └── AGENTS.md           # Developer/agent guide (repo only)
@@ -100,8 +108,10 @@ python -X utf8 tests/test_p3_types.py
 python -X utf8 tests/test_p3_statements.py
 python -X utf8 tests/test_p3_formatter.py
 
-# Check every program in tests/test_programs.txt against tests/expected/
+# Check golden programs against expected outputs (Phases 01, 02, 03)
 python tests/verify.py
+python -X utf8 tests/verify_phase2.py
+python -X utf8 tests/verify_phase3.py
 ```
 
 Example output:
@@ -249,6 +259,7 @@ Abstract interface to traverse the source code character by character:
   - Scope: `format_scoped_symbol_table()` (all archived scopes), `format_annotated_tree()` (`[type=...]` and `[ref=...]`), `format_semantic_output()` (`Semantic Analysis Successful. Program is valid.` or errors), wire `--phase semantic`.
 
 #### Wave 6 — Final Phase 03 QA, Report & Submission (After `P3-2`, `P3-3`, `P3-4`)
-- [ ] **P3-5:** Phase 03 Test Programs, Verification & Brief Report — **Omar Walid** *(Depends on: `P3-2`, `P3-3`, `P3-4`)*
-  - Files: `tests/phase3_programs.txt`, `tests/verify_phase3.py`, `docs/report_phase3.html`, `report_phase3.pdf`
+- [x] **P3-5:** Phase 03 Test Programs, Verification & Brief Report — **Omar Walid** *(Depends on: `P3-2`, `P3-3`, `P3-4`)*
+  - Files: `tests/phase3_programs.txt`, `tests/verify_phase3.py`, `tests/expected_phase3/`, `docs/report_phase3.html`, `report_phase3.pdf`
+  - Done: 14/14 golden programs (`python -X utf8 tests/verify_phase3.py`), `report_phase3.pdf` (1 A4 page); build `phase03-submission.zip` from committed `HEAD` with `git archive`.
   - Scope: Valid + error test suite covering every semantic rule (incl. PDF Page 4 sample), end-to-end verification, 1–2 page Phase 03 report (documenting `+` String concat), and `phase03-submission.zip`.

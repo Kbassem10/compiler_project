@@ -1,0 +1,131 @@
+Semantic Analysis Successful. Program is valid.
+
+Symbol Table
+Scope: global (global)
+  Name: Student, Kind: class, Type: Student, Scope: global, Location: 1:7
+Scope: class:Student (class, parent: global)
+  Name: main, Kind: method, Type: void, Params: (), Returns: void, Scope: class:Student, Location: 2:24
+Scope: method:Student.main (method, parent: class:Student)
+  Name: age, Kind: variable, Type: int, Scope: method:Student.main, Location: 3:13
+  Name: grade, Kind: variable, Type: float, Scope: method:Student.main, Location: 4:15
+  Name: name, Kind: variable, Type: String, Scope: method:Student.main, Location: 5:16
+Scope: block#1 (block, parent: method:Student.main)
+  (empty)
+
+Annotated Parse Tree
+Program
+  ClassDecl
+    CLASS "class" (1:1)
+    IDENTIFIER "Student" (1:7) [type=Student] [ref=global:Student@1:7]
+    LCUR "{" (1:15)
+    MemberList
+      Member
+        MethodDecl [type=void]
+          Modifiers
+            PUBLIC "public" (2:5)
+            STATIC "static" (2:12)
+          ReturnType
+            VOID "void" (2:19)
+          MethodName
+            MAIN "main" (2:24) [type=void] [ref=class:Student:main@2:24]
+          LPAR "(" (2:28)
+          ParamList
+          RPAR ")" (2:29)
+          Block
+            LCUR "{" (2:31)
+            StmtList
+              Statement
+                VarDecl [type=int]
+                  Type
+                    BaseType
+                      INT "int" (3:9)
+                  IDENTIFIER "age" (3:13) [type=int] [ref=method:Student.main:age@3:13]
+                  ASSIGN "=" (3:17)
+                  Expression [type=int]
+                    Comparison [type=int]
+                      Additive [type=int]
+                        Multiplicative [type=int]
+                          Unary [type=int]
+                            Postfix [type=int]
+                              Primary [type=int]
+                                NUMBER "20" (3:19) [type=int]
+                SEMICOLON ";" (3:21)
+              Statement
+                VarDecl [type=float]
+                  Type
+                    BaseType
+                      FLOAT "float" (4:9)
+                  IDENTIFIER "grade" (4:15) [type=float] [ref=method:Student.main:grade@4:15]
+                  ASSIGN "=" (4:21)
+                  Expression [type=float]
+                    Comparison [type=float]
+                      Additive [type=float]
+                        Multiplicative [type=float]
+                          Unary [type=float]
+                            Postfix [type=float]
+                              Primary [type=float]
+                                NUMBER "85.5" (4:23) [type=float]
+                SEMICOLON ";" (4:27)
+              Statement
+                VarDecl [type=String]
+                  Type
+                    BaseType
+                      STRING_TYPE "String" (5:9)
+                  IDENTIFIER "name" (5:16) [type=String] [ref=method:Student.main:name@5:16]
+                  ASSIGN "=" (5:21)
+                  Expression [type=String]
+                    Comparison [type=String]
+                      Additive [type=String]
+                        Multiplicative [type=String]
+                          Unary [type=String]
+                            Postfix [type=String]
+                              Primary [type=String]
+                                STRING ""Ali"" (5:23) [type=String]
+                SEMICOLON ";" (5:28)
+              Statement
+                IfStmt
+                  IF "if" (7:9)
+                  LPAR "(" (7:12)
+                  Expression [type=boolean]
+                    Comparison [type=boolean]
+                      Additive [type=float]
+                        Multiplicative [type=float]
+                          Unary [type=float]
+                            Postfix [type=float]
+                              Primary [type=float] [ref=method:Student.main:grade@4:15]
+                                IDENTIFIER "grade" (7:13) [type=float] [ref=method:Student.main:grade@4:15]
+                      LOGOP ">=" (7:19)
+                      Additive [type=int]
+                        Multiplicative [type=int]
+                          Unary [type=int]
+                            Postfix [type=int]
+                              Primary [type=int]
+                                NUMBER "50" (7:22) [type=int]
+                  RPAR ")" (7:24)
+                  Statement
+                    Block
+                      LCUR "{" (7:26)
+                      StmtList
+                        Statement
+                          AssignStmt [type=float]
+                            IDENTIFIER "grade" (8:13) [type=float] [ref=method:Student.main:grade@4:15]
+                            ASSIGN "=" (8:19)
+                            Expression [type=float]
+                              Comparison [type=float]
+                                Additive [type=float]
+                                  Multiplicative [type=float]
+                                    Unary [type=float]
+                                      Postfix [type=float]
+                                        Primary [type=float] [ref=method:Student.main:grade@4:15]
+                                          IDENTIFIER "grade" (8:21) [type=float] [ref=method:Student.main:grade@4:15]
+                                  MATHOP "+" (8:27)
+                                  Multiplicative [type=int]
+                                    Unary [type=int]
+                                      Postfix [type=int]
+                                        Primary [type=int]
+                                          NUMBER "5" (8:29) [type=int]
+                          SEMICOLON ";" (8:30)
+                      RCUR "}" (9:9)
+            RCUR "}" (10:5)
+    RCUR "}" (11:1)
+  EOF "" (12:1)

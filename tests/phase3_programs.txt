@@ -1,0 +1,202 @@
+Mini Java Compiler - Phase 03 test programs (Semantic Analyzer).
+Each test starts with a marker line "### TEST NN: label" and runs until the next marker.
+The expected output of test NN is in tests/expected_phase3/test_NN.out.
+Line numbers inside each test start again at 1.
+
+### TEST 01: valid sample program from the spec
+class Student {
+    public static void main() {
+        int age = 20;
+        float grade = 85.5;
+        String name = "Ali";
+
+        if (grade >= 50) {
+            grade = grade + 5;
+        }
+    }
+}
+
+### TEST 02: valid widening, string concat, char escapes, unary and comparisons
+class Expressions {
+    public static void main(String[] args) {
+        int n = 5;
+        float f = n;
+        float total = -n + f * 2;
+        char nl = '\n';
+        boolean ok = total > 0;
+        String msg = "total=" + total + ", ok=" + ok + nl;
+        boolean same = msg == "done";
+    }
+}
+
+### TEST 03: valid field shadowing, for-scope, overloading, cross-class calls, arrays and definite return
+class Helper {
+    public static int twice(int v) {
+        return v * 2;
+    }
+
+    public static float twice(float v) {
+        return v * 2.0;
+    }
+}
+
+class App {
+    int count = 10;
+    int[] scores;
+
+    public static void main() {
+        int count = 1;
+        for (int i = 0; i < 3; i = i + 1) {
+            count = count + i;
+        }
+        int i = 99;
+        scores[0] = Helper.twice(i);
+        float scaled = Helper.twice(2.5);
+        int len = scores.length;
+        int best = max(count, len);
+    }
+
+    public static int max(int a, int b) {
+        if (a >= b) {
+            return a;
+        } else {
+            return b;
+        }
+    }
+}
+
+### TEST 04: error - spec page 4 type mismatch sample
+class Student {
+    public static void main() {
+        int age = "twenty";
+    }
+}
+
+### TEST 05: error - undeclared variable and undeclared method
+class Missing {
+    public static void main() {
+        int x = y + 1;
+        ghost(x);
+    }
+}
+
+### TEST 06: error - for-loop and block scope leaks
+class ScopeLeak {
+    public static void main() {
+        for (int i = 0; i < 5; i = i + 1) {
+            int inside = i;
+        }
+        int a = i;
+        int b = inside;
+    }
+}
+
+### TEST 07: error - redeclarations (class, field, parameter, local in nested block)
+class Dup {
+    int x = 1;
+    int x = 2;
+
+    public static void main() {
+        int local = 1;
+        {
+            int local = 2;
+        }
+    }
+
+    public void foo(int p, float p) {
+        int p = 3;
+    }
+}
+
+class Dup {
+    int y = 0;
+}
+
+### TEST 08: error - missing public static void main
+class NoMain {
+    public void run() {
+        int x = 1;
+    }
+}
+
+### TEST 09: error - narrowing float to int, invalid operators and bad char literal
+class BadTypes {
+    public static void main() {
+        int a = 3.5;
+        int b = 1;
+        b = 2.5;
+        int c = "hi" - 1;
+        boolean cmp = "a" < "b";
+        int neg = -true;
+        char empty = '';
+        char two = 'ab';
+    }
+}
+
+### TEST 10: error - non-boolean conditions in if, while and for
+class BadConditions {
+    public static void main() {
+        int x = 1;
+        if (x) {
+            x = 2;
+        }
+        while ("yes") {
+            x = 3;
+        }
+        for (int i = 0; i + 1; i = i + 1) {
+            x = 4;
+        }
+    }
+}
+
+### TEST 11: error - return type mismatches and missing return path
+class BadReturns {
+    public static void main() {
+        return 1;
+    }
+
+    public int wrongType() {
+        return "nope";
+    }
+
+    public int bareReturn() {
+        return;
+    }
+
+    public int missingPath(int x) {
+        if (x > 0) {
+            return x;
+        }
+    }
+}
+
+### TEST 12: error - method call wrong argument count and type
+class BadCalls {
+    public static void main() {
+        int r1 = add(1);
+        int r2 = add(1, "two");
+    }
+
+    public static int add(int a, int b) {
+        return a + b;
+    }
+}
+
+### TEST 13: error - invalid array indexing
+class BadArrays {
+    int[] arr;
+
+    public static void main() {
+        int x = 5;
+        int a = arr[1.5];
+        int b = x[0];
+        arr["zero"] = 10;
+    }
+}
+
+### TEST 14: error - syntax error reported before semantic phase
+class Broken {
+    public static void main() {
+        int x = 10
+    }
+}

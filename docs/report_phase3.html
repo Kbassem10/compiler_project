@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Mini Java Compiler - Phase 03 Report</title>
+<style>
+  @page { size: A4; margin: 1.35cm 1.5cm; }
+  body { font-family: "Liberation Sans", Arial, sans-serif; font-size: 8.8pt; line-height: 1.24; color: #111111; }
+  h1, h2 { font-family: "Liberation Sans", Arial, sans-serif; }
+  h1 { font-size: 14.5pt; margin: 0 0 2pt 0; }
+  h2 { font-size: 10.5pt; margin: 8pt 0 3pt 0; color: #1f3b6e; border-bottom: 1px solid #1f3b6e; }
+  p, li { margin: 2pt 0; }
+  ul { margin: 2pt 0 2pt 0; padding-left: 16pt; }
+  table { border-collapse: collapse; width: 100%; }
+  td, th { border: 1px solid #999999; padding: 2pt 4pt; vertical-align: top; font-size: 8.2pt; }
+  th { background: #e4e9f2; text-align: left; }
+  td.plain { border: none; padding: 0 5pt 0 0; }
+  code, pre { font-family: "Liberation Mono", "Courier New", monospace; font-size: 7.5pt; }
+  pre { margin: 1.5pt 0; background: #f4f4f4; padding: 3pt 4pt; border: 1px solid #e0e0e0; }
+  pre.small { font-size: 7.1pt; line-height: 1.18; }
+  .sub { font-size: 9pt; color: #333333; }
+  pre, table, tr { page-break-inside: avoid; }
+</style>
+</head>
+<body>
+
+<h1>Mini Java Compiler &mdash; Phase 03: Semantic Analyzer</h1>
+<p class="sub"><b>CSCI415 &ndash; Compiler Design, Fall 2026</b> &nbsp;|&nbsp; Team: Karim Bassem (231000797), Omar Walid Khalafallah (231000554), Ahmed Khaled Shalaby (231000514), Mahmoud Farag (231002115), Ali Essam (231001040)</p>
+<p>The semantic analyzer walks the Phase 02 concrete parse tree in pure Python 3.10+ (standard library only) to enforce Mini Java's scope, type, method, array, and return-path rules. On valid input it prints the complete archived symbol table and an <b>annotated parse tree</b>; on invalid input it reports all semantic errors with exact line and column numbers. Run with <code>python -m src --phase semantic program.java</code>.</p>
+
+<h2>1. Two-Pass Architecture &amp; Scoped Symbol Table (<code>src/scoped_symbol_table.py</code>, <code>src/semantic_analyzer.py</code>)</h2>
+<p>Analysis runs in <b>two passes</b> (skipped if lexical or syntax errors exist, so earlier errors are reported cleanly first):</p>
+<ul>
+  <li><b>Pass 1 (Declaration Registration):</b> Registers all classes in <code>global</code> and all fields and methods in each <code>class:&lt;Name&gt;</code> scope before checking any method body. This allows forward references (calling a method declared later in the class or in another class) and verifies that at least one <code>public static void main()</code> or <code>main(String[] args)</code> exists.</li>
+  <li><b>Pass 2 (Body Checking &amp; Annotation):</b> Re-enters each saved class scope, checks field initializers, creates a <code>method:&lt;Class&gt;.&lt;name&gt;</code> scope for each method, registers parameters, checks statements/expressions, and writes <code>inferred_type</code> and <code>symbol_ref</code> onto tree nodes.</li>
+</ul>
+<table border="1" cellspacing="0" cellpadding="3">
+  <tr><th width="20%">Class</th><th width="36%">Key Fields / Methods</th><th>Role</th></tr>
+  <tr><td><code>SemanticSymbol</code></td><td><code>name</code>, <code>kind</code>, <code>data_type</code>, <code>scope_name</code>, <code>line</code>, <code>column</code>, <code>param_types</code>, <code>return_type</code>, <code>ref_id()</code></td><td>Represents one class, field, method, parameter, or local variable. <code>ref_id()</code> formats <code>scope:name@line:col</code>.</td></tr>
+  <tr><td><code>Scope</code></td><td><code>name</code>, <code>kind</code> (<code>global</code>/<code>class</code>/<code>method</code>/<code>block</code>), <code>parent</code>, <code>entries</code></td><td>One lexical scope linked to its enclosing parent scope.</td></tr>
+  <tr><td><code>ScopedSymbolTable</code></td><td><code>all_scopes</code>, <code>enter_scope()</code>, <code>exit_scope()</code>, <code>define()</code>, <code>lookup()</code>, <code>lookup_method()</code></td><td><b>Scope archiving:</b> <code>enter_scope()</code> appends every scope to <code>all_scopes</code> and <code>exit_scope()</code> only moves <code>current</code> to <code>parent</code>, so popped block/method scopes remain available for the final Symbol Table Dump.</td></tr>
+</table>
+<ul>
+  <li><b>Shadowing vs. Redeclaration:</b> <code>define()</code> walks up only through <code>block</code> and <code>method</code> scopes when defining a local variable or parameter. Thus a local variable <b>may shadow</b> a class field, but <b>cannot</b> redeclare a parameter or another local variable in the same method. Methods are keyed by <code>name(t1,t2)</code>, allowing overloading while blocking identical signatures in the same class.</li>
+  <li><b>Code layout:</b> <code>scoped_symbol_table.py</code> (types &amp; scopes), <code>semantic_analyzer.py</code> (Pass 1/2 driver &amp; <code>analyze()</code>), <code>semantic_types.py</code> (expression typing &amp; annotation), <code>semantic_statements.py</code> (statements &amp; return paths), and <code>semantic_formatter.py</code> (dump, annotated tree &amp; CLI output).</li>
+</ul>
+
+<h2>2. Semantic Rules &amp; Type System (<code>src/semantic_types.py</code>, <code>src/semantic_statements.py</code>)</h2>
+<table border="1" cellspacing="0" cellpadding="3">
+  <tr><th width="22%">Category</th><th>Enforced Rules</th></tr>
+  <tr><td><b>Types &amp; Compatibility</b></td><td>Primitives: <code>int</code>, <code>float</code>, <code>boolean</code>, <code>char</code>, <code>String</code>, <code>void</code>. 1D arrays: <code>int[]</code>, <code>float[]</code>, <code>boolean[]</code>, <code>char[]</code>, <code>String[]</code>. <code>is_assignable(target, source)</code> allows exact matches and implicit widening <code>int &rarr; float</code>, while rejecting narrowing <code>float &rarr; int</code>.</td></tr>
+  <tr><td><b>Literals</b></td><td><code>NUMBER</code> without <code>.</code> &rarr; <code>int</code>, with <code>.</code> &rarr; <code>float</code>; <code>BOOLEAN</code> (<code>true</code>/<code>false</code>) &rarr; <code>boolean</code>; double-quoted <code>STRING</code> &rarr; <code>String</code>; single-quoted <code>STRING</code> &rarr; <code>char</code> only if one character or valid escape (<code>\n</code>, <code>\t</code>, <code>\r</code>, <code>\\</code>, <code>\'</code>, <code>\"</code>, <code>\0</code>, <code>\b</code>, <code>\f</code>); empty <code>''</code> or multi-char <code>'ab'</code> is an error.</td></tr>
+  <tr><td><b>Operators (Exact Set)</b></td><td><code>-</code>, <code>*</code>, <code>/</code>: both numeric (<code>int</code>/<code>float</code>), result <code>float</code> if either is <code>float</code> else <code>int</code>. <b><code>+</code> (Arithmetic &amp; String Concatenation):</b> numeric + numeric as above; if either operand is <code>String</code> and the other is <code>String</code>, <code>int</code>, <code>float</code>, <code>boolean</code>, or <code>char</code>, result is <code>String</code>. Unary <code>+</code>/<code>-</code>: numeric only. <code>&lt;</code>, <code>&gt;</code>, <code>&lt;=</code>, <code>&gt;=</code>: both numeric &rarr; <code>boolean</code>. <code>==</code>, <code>!=</code>: both numeric or identical types &rarr; <code>boolean</code>.</td></tr>
+  <tr><td><b>Scopes &amp; Statements</b></td><td>All used identifiers/methods must be declared. Every <code>Block</code> and <code>ForStmt</code> opens an isolated <code>block#N</code> scope (so <code>for (int i = 0; ...)</code> does not leak <code>i</code>). Conditions in <code>if</code>, <code>while</code>, and <code>for</code> must have type <code>boolean</code>. Initializers and assignments (<code>x = e</code>, <code>a[i] = e</code>) must satisfy <code>is_assignable</code>.</td></tr>
+  <tr><td><b>Methods &amp; Arrays</b></td><td>Method calls (<code>f(...)</code> and <code>Class.f(...)</code>) check existence, argument count, and per-argument <code>is_assignable</code> (supporting overloads). Array indexing <code>a[i]</code> requires <code>a</code> of type <code>T[]</code> (yielding <code>T</code>) and <code>i</code> of type <code>int</code>; <code>a.length</code> yields <code>int</code>.</td></tr>
+  <tr><td><b>Returns &amp; Control Flow</b></td><td><code>void</code> methods allow bare <code>return;</code> and reject <code>return expr;</code>. Non-<code>void</code> methods reject bare <code>return;</code>, check <code>is_assignable(ret, expr)</code>, and run <b>definite-return analysis</b>: a non-<code>void</code> method must guarantee a return on all paths (e.g., direct <code>return</code>, or both branches of <code>if/else</code>).</td></tr>
+</table>
+
+<h2>3. Annotated Parse Tree &amp; Symbol Table Output (<code>src/semantic_formatter.py</code>)</h2>
+<p>Every expression, declaration, identifier, and call node in the Phase 02 parse tree is annotated in place with <code>[type=&lt;T&gt;]</code> and <code>[ref=&lt;scope:name@line:col&gt;]</code>. On success, the formatter prints the status line, every archived scope (including popped/empty blocks), and the full annotated tree:</p>
+<table border="0" cellspacing="0" cellpadding="0"><tr>
+<td class="plain" valign="top" width="35%"><b>Sample valid input</b>
+<pre class="small">class Student {
+    public static void main() {
+        int age = 20;
+        float grade = 85.5;
+        String name = "Ali";
+        if (grade &gt;= 50) {
+            grade = grade + 5;
+        }
+    }
+}</pre></td>
+<td class="plain" valign="top"><b>Output</b> (excerpt; full output in <code>tests/expected_phase3/test_01.out</code>)
+<pre class="small">Semantic Analysis Successful. Program is valid.
+
+Symbol Table
+Scope: global (global)
+  Name: Student, Kind: class, Type: Student, Scope: global, Location: 1:7
+Scope: class:Student (class, parent: global)
+  Name: main, Kind: method, Type: void, Params: (), Returns: void, ...
+Scope: method:Student.main (method, parent: class:Student)
+  Name: age, Kind: variable, Type: int, Scope: method:Student.main, Location: 3:13
+  Name: grade, Kind: variable, Type: float, Scope: method:Student.main, Location: 4:15
+  Name: name, Kind: variable, Type: String, Scope: method:Student.main, Location: 5:16
+Scope: block#1 (block, parent: method:Student.main)
+  (empty)
+
+Annotated Parse Tree
+Program
+  ClassDecl
+    IDENTIFIER "Student" (1:7) [type=Student] [ref=global:Student@1:7]
+    ...
+      VarDecl [type=int]
+        IDENTIFIER "age" (3:13) [type=int] [ref=method:Student.main:age@3:13]
+        Expression [type=int] &gt; ... &gt; NUMBER "20" (3:19) [type=int]</pre></td>
+</tr></table>
+
+<h2>4. Error Detection, Non-Cascading Recovery &amp; Examples</h2>
+<ul>
+  <li><b>Error Collection:</b> Errors are recorded as <code>SemanticError(message, line, column)</code> objects in a list rather than raising exceptions, so all semantic issues in a file are reported in one run.</li>
+  <li><b>Preventing Cascading Errors:</b> Any failed expression is assigned the sentinel type <code>ERROR_TYPE = "&lt;error&gt;"</code>. Both <code>is_assignable()</code> and all operator/call checks treat <code>&lt;error&gt;</code> as compatible, so one undeclared variable (e.g., <code>int x = y + 1;</code>) reports only the root cause (<code>Undeclared variable 'y'</code>) instead of triggering follow-up type errors.</li>
+  <li><b>Phase Ordering:</b> If Phase 01 or Phase 02 produced errors, <code>analyze()</code> skips semantic checks and prints lexical then syntax errors so malformed trees do not cause bogus semantic diagnostics.</li>
+</ul>
+<table border="0" cellspacing="0" cellpadding="0"><tr>
+<td class="plain" valign="top" width="38%"><b>Spec Page 4 sample (<code>test_04</code>)</b>
+<pre class="small">class Student {
+    public static void main() {
+        int age = "twenty";
+    }
+}</pre>
+<b>Missing return &amp; bad return (<code>test_11</code>)</b>
+<pre class="small">class BadReturns {
+    public static void main() { return 1; }
+    public int missingPath(int x) {
+        if (x &gt; 0) { return x; }
+    }
+}</pre></td>
+<td class="plain" valign="top"><b>Semantic error outputs</b>
+<pre class="small">Semantic Error: Type mismatch at line 3, column 13. Variable 'age' is declared as int, but a String value was provided.</pre>
+<pre class="small">Semantic Error: Void method 'main' cannot return a value at line 2, column 33.
+Semantic Error: Method 'missingPath' with return type 'int' must return a value on all control-flow paths at line 3, column 16.</pre>
+<p style="margin-top:3pt;"><b>Scope leak (<code>test_06</code>):</b> using <code>for (int i = 0; ...)</code> variable <code>i</code> after the loop reports <code>Semantic Error: Undeclared variable 'i' at line 6, column 17.</code></p></td>
+</tr></table>
+
+<h2>5. Testing &amp; Known Limitations</h2>
+<ul>
+  <li><b>Golden &amp; Unit Tests:</b> <code>tests/phase3_programs.txt</code> contains 14 labelled programs covering valid code (spec sample, widening, <code>+</code> String concat, <code>char</code> escapes, field shadowing, isolated <code>for</code>-scope, method overloading, cross-class calls, arrays/<code>.length</code>, definite return) and every error category (spec Page 4 mismatch, undeclared var/method, scope leaks, redeclarations, missing <code>main</code>, narrowing/operator/char errors, non-boolean conditions, return errors, bad call args, bad array indexing, and syntax short-circuit). <code>python -X utf8 tests/verify_phase3.py</code> verifies <b>14/14 pass</b> against <code>tests/expected_phase3/</code>. Dedicated unit suites (<code>test_p3_scopes.py</code>, <code>test_p3_types.py</code>, <code>test_p3_statements.py</code>, <code>test_p3_formatter.py</code>) and all Phase 01 (16/16) and Phase 02 (13/13) golden tests also pass.</li>
+  <li><b>Known Limitations:</b> Mini Java has no <code>new</code>/object instantiation, inheritance, or static-vs-instance enforcement; class-name qualification supports static-style calls (<code>Class.method()</code>) and <code>arr.length</code>; only 1D primitive/<code>String</code> arrays are supported; boolean operators <code>!</code>, <code>&amp;&amp;</code>, <code>||</code> are not Mini Java tokens.</li>
+</ul>
+
+</body>
+</html>

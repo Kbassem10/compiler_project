@@ -1,0 +1,2 @@
+Semantic Error: Method 'add' expects 2 argument(s), but got 1 at line 3, column 18.
+Semantic Error: Argument 2 of method 'add' expects int, but got String at line 4, column 25.

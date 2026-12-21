@@ -1,0 +1,492 @@
+Semantic Analysis Successful. Program is valid.
+
+Symbol Table
+Scope: global (global)
+  Name: Helper, Kind: class, Type: Helper, Scope: global, Location: 1:7
+  Name: App, Kind: class, Type: App, Scope: global, Location: 11:7
+Scope: class:Helper (class, parent: global)
+  Name: twice, Kind: method, Type: int, Params: (int), Returns: int, Scope: class:Helper, Location: 2:23
+  Name: twice, Kind: method, Type: float, Params: (float), Returns: float, Scope: class:Helper, Location: 6:25
+Scope: class:App (class, parent: global)
+  Name: count, Kind: field, Type: int, Scope: class:App, Location: 12:9
+  Name: scores, Kind: field, Type: int[], Scope: class:App, Location: 13:11
+  Name: main, Kind: method, Type: void, Params: (), Returns: void, Scope: class:App, Location: 15:24
+  Name: max, Kind: method, Type: int, Params: (int, int), Returns: int, Scope: class:App, Location: 27:23
+Scope: method:Helper.twice (method, parent: class:Helper)
+  Name: v, Kind: parameter, Type: int, Scope: method:Helper.twice, Location: 2:33
+Scope: method:Helper.twice (method, parent: class:Helper)
+  Name: v, Kind: parameter, Type: float, Scope: method:Helper.twice, Location: 6:37
+Scope: method:App.main (method, parent: class:App)
+  Name: count, Kind: variable, Type: int, Scope: method:App.main, Location: 16:13
+  Name: i, Kind: variable, Type: int, Scope: method:App.main, Location: 20:13
+  Name: scaled, Kind: variable, Type: float, Scope: method:App.main, Location: 22:15
+  Name: len, Kind: variable, Type: int, Scope: method:App.main, Location: 23:13
+  Name: best, Kind: variable, Type: int, Scope: method:App.main, Location: 24:13
+Scope: block#1 (block, parent: method:App.main)
+  Name: i, Kind: variable, Type: int, Scope: block#1, Location: 17:18
+Scope: block#2 (block, parent: block#1)
+  (empty)
+Scope: method:App.max (method, parent: class:App)
+  Name: a, Kind: parameter, Type: int, Scope: method:App.max, Location: 27:31
+  Name: b, Kind: parameter, Type: int, Scope: method:App.max, Location: 27:38
+Scope: block#3 (block, parent: method:App.max)
+  (empty)
+Scope: block#4 (block, parent: method:App.max)
+  (empty)
+
+Annotated Parse Tree
+Program
+  ClassDecl
+    CLASS "class" (1:1)
+    IDENTIFIER "Helper" (1:7) [type=Helper] [ref=global:Helper@1:7]
+    LCUR "{" (1:14)
+    MemberList
+      Member
+        MethodDecl [type=int]
+          Modifiers
+            PUBLIC "public" (2:5)
+            STATIC "static" (2:12)
+          ReturnType
+            Type
+              BaseType
+                INT "int" (2:19)
+          MethodName
+            IDENTIFIER "twice" (2:23) [type=int] [ref=class:Helper:twice@2:23]
+          LPAR "(" (2:28)
+          ParamList
+            Param [type=int]
+              Type
+                BaseType
+                  INT "int" (2:29)
+              IDENTIFIER "v" (2:33) [type=int] [ref=method:Helper.twice:v@2:33]
+          RPAR ")" (2:34)
+          Block
+            LCUR "{" (2:36)
+            StmtList
+              Statement
+                ReturnStmt [type=int]
+                  RETURN "return" (3:9)
+                  Expression [type=int]
+                    Comparison [type=int]
+                      Additive [type=int]
+                        Multiplicative [type=int]
+                          Unary [type=int]
+                            Postfix [type=int]
+                              Primary [type=int] [ref=method:Helper.twice:v@2:33]
+                                IDENTIFIER "v" (3:16) [type=int] [ref=method:Helper.twice:v@2:33]
+                          MATHOP "*" (3:18)
+                          Unary [type=int]
+                            Postfix [type=int]
+                              Primary [type=int]
+                                NUMBER "2" (3:20) [type=int]
+                SEMICOLON ";" (3:21)
+            RCUR "}" (4:5)
+      Member
+        MethodDecl [type=float]
+          Modifiers
+            PUBLIC "public" (6:5)
+            STATIC "static" (6:12)
+          ReturnType
+            Type
+              BaseType
+                FLOAT "float" (6:19)
+          MethodName
+            IDENTIFIER "twice" (6:25) [type=float] [ref=class:Helper:twice@6:25]
+          LPAR "(" (6:30)
+          ParamList
+            Param [type=float]
+              Type
+                BaseType
+                  FLOAT "float" (6:31)
+              IDENTIFIER "v" (6:37) [type=float] [ref=method:Helper.twice:v@6:37]
+          RPAR ")" (6:38)
+          Block
+            LCUR "{" (6:40)
+            StmtList
+              Statement
+                ReturnStmt [type=float]
+                  RETURN "return" (7:9)
+                  Expression [type=float]
+                    Comparison [type=float]
+                      Additive [type=float]
+                        Multiplicative [type=float]
+                          Unary [type=float]
+                            Postfix [type=float]
+                              Primary [type=float] [ref=method:Helper.twice:v@6:37]
+                                IDENTIFIER "v" (7:16) [type=float] [ref=method:Helper.twice:v@6:37]
+                          MATHOP "*" (7:18)
+                          Unary [type=float]
+                            Postfix [type=float]
+                              Primary [type=float]
+                                NUMBER "2.0" (7:20) [type=float]
+                SEMICOLON ";" (7:23)
+            RCUR "}" (8:5)
+    RCUR "}" (9:1)
+  ClassDecl
+    CLASS "class" (11:1)
+    IDENTIFIER "App" (11:7) [type=App] [ref=global:App@11:7]
+    LCUR "{" (11:11)
+    MemberList
+      Member
+        FieldDecl [type=int]
+          Modifiers
+          Type
+            BaseType
+              INT "int" (12:5)
+          IDENTIFIER "count" (12:9) [type=int] [ref=class:App:count@12:9]
+          ASSIGN "=" (12:15)
+          Expression [type=int]
+            Comparison [type=int]
+              Additive [type=int]
+                Multiplicative [type=int]
+                  Unary [type=int]
+                    Postfix [type=int]
+                      Primary [type=int]
+                        NUMBER "10" (12:17) [type=int]
+          SEMICOLON ";" (12:19)
+      Member
+        FieldDecl [type=int[]]
+          Modifiers
+          Type
+            BaseType
+              INT "int" (13:5)
+            LSQU "[" (13:8)
+            RSQU "]" (13:9)
+          IDENTIFIER "scores" (13:11) [type=int[]] [ref=class:App:scores@13:11]
+          SEMICOLON ";" (13:17)
+      Member
+        MethodDecl [type=void]
+          Modifiers
+            PUBLIC "public" (15:5)
+            STATIC "static" (15:12)
+          ReturnType
+            VOID "void" (15:19)
+          MethodName
+            MAIN "main" (15:24) [type=void] [ref=class:App:main@15:24]
+          LPAR "(" (15:28)
+          ParamList
+          RPAR ")" (15:29)
+          Block
+            LCUR "{" (15:31)
+            StmtList
+              Statement
+                VarDecl [type=int]
+                  Type
+                    BaseType
+                      INT "int" (16:9)
+                  IDENTIFIER "count" (16:13) [type=int] [ref=method:App.main:count@16:13]
+                  ASSIGN "=" (16:19)
+                  Expression [type=int]
+                    Comparison [type=int]
+                      Additive [type=int]
+                        Multiplicative [type=int]
+                          Unary [type=int]
+                            Postfix [type=int]
+                              Primary [type=int]
+                                NUMBER "1" (16:21) [type=int]
+                SEMICOLON ";" (16:22)
+              Statement
+                ForStmt
+                  FOR "for" (17:9)
+                  LPAR "(" (17:13)
+                  ForInit
+                    VarDecl [type=int]
+                      Type
+                        BaseType
+                          INT "int" (17:14)
+                      IDENTIFIER "i" (17:18) [type=int] [ref=block#1:i@17:18]
+                      ASSIGN "=" (17:20)
+                      Expression [type=int]
+                        Comparison [type=int]
+                          Additive [type=int]
+                            Multiplicative [type=int]
+                              Unary [type=int]
+                                Postfix [type=int]
+                                  Primary [type=int]
+                                    NUMBER "0" (17:22) [type=int]
+                  SEMICOLON ";" (17:23)
+                  Expression [type=boolean]
+                    Comparison [type=boolean]
+                      Additive [type=int]
+                        Multiplicative [type=int]
+                          Unary [type=int]
+                            Postfix [type=int]
+                              Primary [type=int] [ref=block#1:i@17:18]
+                                IDENTIFIER "i" (17:25) [type=int] [ref=block#1:i@17:18]
+                      LOGOP "<" (17:27)
+                      Additive [type=int]
+                        Multiplicative [type=int]
+                          Unary [type=int]
+                            Postfix [type=int]
+                              Primary [type=int]
+                                NUMBER "3" (17:29) [type=int]
+                  SEMICOLON ";" (17:30)
+                  ForUpdate
+                    AssignStmt [type=int]
+                      IDENTIFIER "i" (17:32) [type=int] [ref=block#1:i@17:18]
+                      ASSIGN "=" (17:34)
+                      Expression [type=int]
+                        Comparison [type=int]
+                          Additive [type=int]
+                            Multiplicative [type=int]
+                              Unary [type=int]
+                                Postfix [type=int]
+                                  Primary [type=int] [ref=block#1:i@17:18]
+                                    IDENTIFIER "i" (17:36) [type=int] [ref=block#1:i@17:18]
+                            MATHOP "+" (17:38)
+                            Multiplicative [type=int]
+                              Unary [type=int]
+                                Postfix [type=int]
+                                  Primary [type=int]
+                                    NUMBER "1" (17:40) [type=int]
+                  RPAR ")" (17:41)
+                  Statement
+                    Block
+                      LCUR "{" (17:43)
+                      StmtList
+                        Statement
+                          AssignStmt [type=int]
+                            IDENTIFIER "count" (18:13) [type=int] [ref=method:App.main:count@16:13]
+                            ASSIGN "=" (18:19)
+                            Expression [type=int]
+                              Comparison [type=int]
+                                Additive [type=int]
+                                  Multiplicative [type=int]
+                                    Unary [type=int]
+                                      Postfix [type=int]
+                                        Primary [type=int] [ref=method:App.main:count@16:13]
+                                          IDENTIFIER "count" (18:21) [type=int] [ref=method:App.main:count@16:13]
+                                  MATHOP "+" (18:27)
+                                  Multiplicative [type=int]
+                                    Unary [type=int]
+                                      Postfix [type=int]
+                                        Primary [type=int] [ref=block#1:i@17:18]
+                                          IDENTIFIER "i" (18:29) [type=int] [ref=block#1:i@17:18]
+                          SEMICOLON ";" (18:30)
+                      RCUR "}" (19:9)
+              Statement
+                VarDecl [type=int]
+                  Type
+                    BaseType
+                      INT "int" (20:9)
+                  IDENTIFIER "i" (20:13) [type=int] [ref=method:App.main:i@20:13]
+                  ASSIGN "=" (20:15)
+                  Expression [type=int]
+                    Comparison [type=int]
+                      Additive [type=int]
+                        Multiplicative [type=int]
+                          Unary [type=int]
+                            Postfix [type=int]
+                              Primary [type=int]
+                                NUMBER "99" (20:17) [type=int]
+                SEMICOLON ";" (20:19)
+              Statement
+                AssignStmt [type=int]
+                  IDENTIFIER "scores" (21:9) [type=int[]] [ref=class:App:scores@13:11]
+                  LSQU "[" (21:15)
+                  Expression [type=int]
+                    Comparison [type=int]
+                      Additive [type=int]
+                        Multiplicative [type=int]
+                          Unary [type=int]
+                            Postfix [type=int]
+                              Primary [type=int]
+                                NUMBER "0" (21:16) [type=int]
+                  RSQU "]" (21:17)
+                  ASSIGN "=" (21:19)
+                  Expression [type=int]
+                    Comparison [type=int]
+                      Additive [type=int]
+                        Multiplicative [type=int]
+                          Unary [type=int]
+                            Postfix [type=int]
+                              Primary [type=Helper] [ref=global:Helper@1:7]
+                                IDENTIFIER "Helper" (21:21) [type=Helper] [ref=global:Helper@1:7]
+                              MemberSuffix [type=int] [ref=class:Helper:twice@2:23]
+                                DOT "." (21:27)
+                                IDENTIFIER "twice" (21:28) [type=int] [ref=class:Helper:twice@2:23]
+                                LPAR "(" (21:33)
+                                ArgList
+                                  Expression [type=int]
+                                    Comparison [type=int]
+                                      Additive [type=int]
+                                        Multiplicative [type=int]
+                                          Unary [type=int]
+                                            Postfix [type=int]
+                                              Primary [type=int] [ref=method:App.main:i@20:13]
+                                                IDENTIFIER "i" (21:34) [type=int] [ref=method:App.main:i@20:13]
+                                RPAR ")" (21:35)
+                SEMICOLON ";" (21:36)
+              Statement
+                VarDecl [type=float]
+                  Type
+                    BaseType
+                      FLOAT "float" (22:9)
+                  IDENTIFIER "scaled" (22:15) [type=float] [ref=method:App.main:scaled@22:15]
+                  ASSIGN "=" (22:22)
+                  Expression [type=float]
+                    Comparison [type=float]
+                      Additive [type=float]
+                        Multiplicative [type=float]
+                          Unary [type=float]
+                            Postfix [type=float]
+                              Primary [type=Helper] [ref=global:Helper@1:7]
+                                IDENTIFIER "Helper" (22:24) [type=Helper] [ref=global:Helper@1:7]
+                              MemberSuffix [type=float] [ref=class:Helper:twice@6:25]
+                                DOT "." (22:30)
+                                IDENTIFIER "twice" (22:31) [type=float] [ref=class:Helper:twice@6:25]
+                                LPAR "(" (22:36)
+                                ArgList
+                                  Expression [type=float]
+                                    Comparison [type=float]
+                                      Additive [type=float]
+                                        Multiplicative [type=float]
+                                          Unary [type=float]
+                                            Postfix [type=float]
+                                              Primary [type=float]
+                                                NUMBER "2.5" (22:37) [type=float]
+                                RPAR ")" (22:40)
+                SEMICOLON ";" (22:41)
+              Statement
+                VarDecl [type=int]
+                  Type
+                    BaseType
+                      INT "int" (23:9)
+                  IDENTIFIER "len" (23:13) [type=int] [ref=method:App.main:len@23:13]
+                  ASSIGN "=" (23:17)
+                  Expression [type=int]
+                    Comparison [type=int]
+                      Additive [type=int]
+                        Multiplicative [type=int]
+                          Unary [type=int]
+                            Postfix [type=int]
+                              Primary [type=int[]] [ref=class:App:scores@13:11]
+                                IDENTIFIER "scores" (23:19) [type=int[]] [ref=class:App:scores@13:11]
+                              MemberSuffix [type=int]
+                                DOT "." (23:25)
+                                IDENTIFIER "length" (23:26) [type=int]
+                SEMICOLON ";" (23:32)
+              Statement
+                VarDecl [type=int]
+                  Type
+                    BaseType
+                      INT "int" (24:9)
+                  IDENTIFIER "best" (24:13) [type=int] [ref=method:App.main:best@24:13]
+                  ASSIGN "=" (24:18)
+                  Expression [type=int]
+                    Comparison [type=int]
+                      Additive [type=int]
+                        Multiplicative [type=int]
+                          Unary [type=int]
+                            Postfix [type=int]
+                              Primary [type=int] [ref=class:App:max@27:23]
+                                IDENTIFIER "max" (24:20) [type=int] [ref=class:App:max@27:23]
+                              CallSuffix [type=int] [ref=class:App:max@27:23]
+                                LPAR "(" (24:23)
+                                ArgList
+                                  Expression [type=int]
+                                    Comparison [type=int]
+                                      Additive [type=int]
+                                        Multiplicative [type=int]
+                                          Unary [type=int]
+                                            Postfix [type=int]
+                                              Primary [type=int] [ref=method:App.main:count@16:13]
+                                                IDENTIFIER "count" (24:24) [type=int] [ref=method:App.main:count@16:13]
+                                  COMMA "," (24:29)
+                                  Expression [type=int]
+                                    Comparison [type=int]
+                                      Additive [type=int]
+                                        Multiplicative [type=int]
+                                          Unary [type=int]
+                                            Postfix [type=int]
+                                              Primary [type=int] [ref=method:App.main:len@23:13]
+                                                IDENTIFIER "len" (24:31) [type=int] [ref=method:App.main:len@23:13]
+                                RPAR ")" (24:34)
+                SEMICOLON ";" (24:35)
+            RCUR "}" (25:5)
+      Member
+        MethodDecl [type=int]
+          Modifiers
+            PUBLIC "public" (27:5)
+            STATIC "static" (27:12)
+          ReturnType
+            Type
+              BaseType
+                INT "int" (27:19)
+          MethodName
+            IDENTIFIER "max" (27:23) [type=int] [ref=class:App:max@27:23]
+          LPAR "(" (27:26)
+          ParamList
+            Param [type=int]
+              Type
+                BaseType
+                  INT "int" (27:27)
+              IDENTIFIER "a" (27:31) [type=int] [ref=method:App.max:a@27:31]
+            COMMA "," (27:32)
+            Param [type=int]
+              Type
+                BaseType
+                  INT "int" (27:34)
+              IDENTIFIER "b" (27:38) [type=int] [ref=method:App.max:b@27:38]
+          RPAR ")" (27:39)
+          Block
+            LCUR "{" (27:41)
+            StmtList
+              Statement
+                IfStmt
+                  IF "if" (28:9)
+                  LPAR "(" (28:12)
+                  Expression [type=boolean]
+                    Comparison [type=boolean]
+                      Additive [type=int]
+                        Multiplicative [type=int]
+                          Unary [type=int]
+                            Postfix [type=int]
+                              Primary [type=int] [ref=method:App.max:a@27:31]
+                                IDENTIFIER "a" (28:13) [type=int] [ref=method:App.max:a@27:31]
+                      LOGOP ">=" (28:15)
+                      Additive [type=int]
+                        Multiplicative [type=int]
+                          Unary [type=int]
+                            Postfix [type=int]
+                              Primary [type=int] [ref=method:App.max:b@27:38]
+                                IDENTIFIER "b" (28:18) [type=int] [ref=method:App.max:b@27:38]
+                  RPAR ")" (28:19)
+                  Statement
+                    Block
+                      LCUR "{" (28:21)
+                      StmtList
+                        Statement
+                          ReturnStmt [type=int]
+                            RETURN "return" (29:13)
+                            Expression [type=int]
+                              Comparison [type=int]
+                                Additive [type=int]
+                                  Multiplicative [type=int]
+                                    Unary [type=int]
+                                      Postfix [type=int]
+                                        Primary [type=int] [ref=method:App.max:a@27:31]
+                                          IDENTIFIER "a" (29:20) [type=int] [ref=method:App.max:a@27:31]
+                          SEMICOLON ";" (29:21)
+                      RCUR "}" (30:9)
+                  ELSE "else" (30:11)
+                  Statement
+                    Block
+                      LCUR "{" (30:16)
+                      StmtList
+                        Statement
+                          ReturnStmt [type=int]
+                            RETURN "return" (31:13)
+                            Expression [type=int]
+                              Comparison [type=int]
+                                Additive [type=int]
+                                  Multiplicative [type=int]
+                                    Unary [type=int]
+                                      Postfix [type=int]
+                                        Primary [type=int] [ref=method:App.max:b@27:38]
+                                          IDENTIFIER "b" (31:20) [type=int] [ref=method:App.max:b@27:38]
+                          SEMICOLON ";" (31:21)
+                      RCUR "}" (32:9)
+            RCUR "}" (33:5)
+    RCUR "}" (34:1)
+  EOF "" (35:1)

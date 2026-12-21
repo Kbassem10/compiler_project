@@ -1,0 +1,7 @@
+Semantic Error: Type mismatch at line 3, column 13. Variable 'a' is declared as int, but a float value was provided.
+Semantic Error: Type mismatch at line 5, column 9. Variable 'b' is declared as int, but a float value was provided.
+Semantic Error: Operator '-' cannot be applied to String and int at line 6, column 22.
+Semantic Error: Operator '<' requires numeric operands, but got String and String at line 7, column 27.
+Semantic Error: Unary operator '-' requires a numeric operand, but got boolean at line 8, column 19.
+Semantic Error: Invalid character literal '' at line 9, column 22.
+Semantic Error: Invalid character literal 'ab' at line 10, column 20.
