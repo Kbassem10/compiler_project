@@ -1,0 +1,188 @@
+Syntax Analysis Successful.
+
+Program
+  ClassDecl
+    CLASS "class" (1:1)
+    IDENTIFIER "Loops" (1:7)
+    LCUR "{" (1:13)
+    MemberList
+      Member
+        MethodDecl
+          Modifiers
+            PUBLIC "public" (2:5)
+            STATIC "static" (2:12)
+          ReturnType
+            VOID "void" (2:19)
+          MethodName
+            MAIN "main" (2:24)
+          LPAR "(" (2:28)
+          ParamList
+          RPAR ")" (2:29)
+          Block
+            LCUR "{" (2:31)
+            StmtList
+              Statement
+                VarDecl
+                  Type
+                    BaseType
+                      INT "int" (3:9)
+                  IDENTIFIER "i" (3:13)
+                  ASSIGN "=" (3:15)
+                  Expression
+                    Comparison
+                      Additive
+                        Multiplicative
+                          Unary
+                            Postfix
+                              Primary
+                                NUMBER "0" (3:17)
+                SEMICOLON ";" (3:18)
+              Statement
+                WhileStmt
+                  WHILE "while" (4:9)
+                  LPAR "(" (4:15)
+                  Expression
+                    Comparison
+                      Additive
+                        Multiplicative
+                          Unary
+                            Postfix
+                              Primary
+                                IDENTIFIER "i" (4:16)
+                      LOGOP "<" (4:18)
+                      Additive
+                        Multiplicative
+                          Unary
+                            Postfix
+                              Primary
+                                NUMBER "10" (4:20)
+                  RPAR ")" (4:22)
+                  Statement
+                    Block
+                      LCUR "{" (4:24)
+                      StmtList
+                        Statement
+                          AssignStmt
+                            IDENTIFIER "i" (5:13)
+                            ASSIGN "=" (5:15)
+                            Expression
+                              Comparison
+                                Additive
+                                  Multiplicative
+                                    Unary
+                                      Postfix
+                                        Primary
+                                          IDENTIFIER "i" (5:17)
+                                  MATHOP "+" (5:19)
+                                  Multiplicative
+                                    Unary
+                                      Postfix
+                                        Primary
+                                          NUMBER "1" (5:21)
+                          SEMICOLON ";" (5:22)
+                      RCUR "}" (6:9)
+              Statement
+                ForStmt
+                  FOR "for" (7:9)
+                  LPAR "(" (7:13)
+                  ForInit
+                    VarDecl
+                      Type
+                        BaseType
+                          INT "int" (7:14)
+                      IDENTIFIER "j" (7:18)
+                      ASSIGN "=" (7:20)
+                      Expression
+                        Comparison
+                          Additive
+                            Multiplicative
+                              Unary
+                                Postfix
+                                  Primary
+                                    NUMBER "0" (7:22)
+                  SEMICOLON ";" (7:23)
+                  Expression
+                    Comparison
+                      Additive
+                        Multiplicative
+                          Unary
+                            Postfix
+                              Primary
+                                IDENTIFIER "j" (7:25)
+                      LOGOP "<" (7:27)
+                      Additive
+                        Multiplicative
+                          Unary
+                            Postfix
+                              Primary
+                                NUMBER "5" (7:29)
+                  SEMICOLON ";" (7:30)
+                  ForUpdate
+                    AssignStmt
+                      IDENTIFIER "j" (7:32)
+                      ASSIGN "=" (7:34)
+                      Expression
+                        Comparison
+                          Additive
+                            Multiplicative
+                              Unary
+                                Postfix
+                                  Primary
+                                    IDENTIFIER "j" (7:36)
+                            MATHOP "+" (7:38)
+                            Multiplicative
+                              Unary
+                                Postfix
+                                  Primary
+                                    NUMBER "1" (7:40)
+                  RPAR ")" (7:41)
+                  Statement
+                    Block
+                      LCUR "{" (7:43)
+                      StmtList
+                        Statement
+                          Block
+                            LCUR "{" (8:13)
+                            StmtList
+                              Statement
+                                AssignStmt
+                                  IDENTIFIER "i" (9:17)
+                                  ASSIGN "=" (9:19)
+                                  Expression
+                                    Comparison
+                                      Additive
+                                        Multiplicative
+                                          Unary
+                                            Postfix
+                                              Primary
+                                                IDENTIFIER "i" (9:21)
+                                        MATHOP "-" (9:23)
+                                        Multiplicative
+                                          Unary
+                                            Postfix
+                                              Primary
+                                                IDENTIFIER "j" (9:25)
+                                SEMICOLON ";" (9:26)
+                            RCUR "}" (10:13)
+                      RCUR "}" (11:9)
+              Statement
+                ForStmt
+                  FOR "for" (12:9)
+                  LPAR "(" (12:13)
+                  ForInit
+                  SEMICOLON ";" (12:14)
+                  SEMICOLON ";" (12:16)
+                  ForUpdate
+                  RPAR ")" (12:18)
+                  Statement
+                    Block
+                      LCUR "{" (12:20)
+                      StmtList
+                        Statement
+                          ReturnStmt
+                            RETURN "return" (13:13)
+                          SEMICOLON ";" (13:19)
+                      RCUR "}" (14:9)
+            RCUR "}" (15:5)
+    RCUR "}" (16:1)
+  EOF "" (17:1)

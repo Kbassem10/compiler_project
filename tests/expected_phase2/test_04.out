@@ -1,0 +1,93 @@
+Syntax Analysis Successful.
+
+Program
+  ClassDecl
+    CLASS "class" (1:1)
+    IDENTIFIER "Dangle" (1:7)
+    LCUR "{" (1:14)
+    MemberList
+      Member
+        MethodDecl
+          Modifiers
+            PUBLIC "public" (2:5)
+            STATIC "static" (2:12)
+          ReturnType
+            VOID "void" (2:19)
+          MethodName
+            MAIN "main" (2:24)
+          LPAR "(" (2:28)
+          ParamList
+          RPAR ")" (2:29)
+          Block
+            LCUR "{" (2:31)
+            StmtList
+              Statement
+                IfStmt
+                  IF "if" (3:9)
+                  LPAR "(" (3:12)
+                  Expression
+                    Comparison
+                      Additive
+                        Multiplicative
+                          Unary
+                            Postfix
+                              Primary
+                                IDENTIFIER "a" (3:13)
+                      LOGOP ">" (3:15)
+                      Additive
+                        Multiplicative
+                          Unary
+                            Postfix
+                              Primary
+                                NUMBER "0" (3:17)
+                  RPAR ")" (3:18)
+                  Statement
+                    IfStmt
+                      IF "if" (4:13)
+                      LPAR "(" (4:16)
+                      Expression
+                        Comparison
+                          Additive
+                            Multiplicative
+                              Unary
+                                Postfix
+                                  Primary
+                                    IDENTIFIER "b" (4:17)
+                          LOGOP ">" (4:19)
+                          Additive
+                            Multiplicative
+                              Unary
+                                Postfix
+                                  Primary
+                                    NUMBER "0" (4:21)
+                      RPAR ")" (4:22)
+                      Statement
+                        AssignStmt
+                          IDENTIFIER "x" (5:17)
+                          ASSIGN "=" (5:19)
+                          Expression
+                            Comparison
+                              Additive
+                                Multiplicative
+                                  Unary
+                                    Postfix
+                                      Primary
+                                        NUMBER "1" (5:21)
+                        SEMICOLON ";" (5:22)
+                      ELSE "else" (6:13)
+                      Statement
+                        AssignStmt
+                          IDENTIFIER "x" (7:17)
+                          ASSIGN "=" (7:19)
+                          Expression
+                            Comparison
+                              Additive
+                                Multiplicative
+                                  Unary
+                                    Postfix
+                                      Primary
+                                        NUMBER "2" (7:21)
+                        SEMICOLON ";" (7:22)
+            RCUR "}" (8:5)
+    RCUR "}" (9:1)
+  EOF "" (10:1)

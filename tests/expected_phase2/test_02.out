@@ -1,0 +1,157 @@
+Syntax Analysis Successful.
+
+Program
+  ClassDecl
+    CLASS "class" (1:1)
+    IDENTIFIER "Bank" (1:7)
+    LCUR "{" (1:12)
+    MemberList
+      Member
+        FieldDecl
+          Modifiers
+          Type
+            BaseType
+              INT "int" (2:5)
+          IDENTIFIER "count" (2:9)
+          ASSIGN "=" (2:15)
+          Expression
+            Comparison
+              Additive
+                Multiplicative
+                  Unary
+                    Postfix
+                      Primary
+                        NUMBER "0" (2:17)
+          SEMICOLON ";" (2:18)
+      Member
+        FieldDecl
+          Modifiers
+            PUBLIC "public" (3:5)
+            STATIC "static" (3:12)
+          Type
+            BaseType
+              FLOAT "float" (3:19)
+          IDENTIFIER "rate" (3:25)
+          SEMICOLON ";" (3:29)
+      Member
+        FieldDecl
+          Modifiers
+          Type
+            BaseType
+              INT "int" (4:5)
+            LSQU "[" (4:8)
+            RSQU "]" (4:9)
+          IDENTIFIER "scores" (4:11)
+          SEMICOLON ";" (4:17)
+      Member
+        MethodDecl
+          Modifiers
+            PUBLIC "public" (6:5)
+            STATIC "static" (6:12)
+          ReturnType
+            VOID "void" (6:19)
+          MethodName
+            MAIN "main" (6:24)
+          LPAR "(" (6:28)
+          ParamList
+            Param
+              Type
+                BaseType
+                  STRING_TYPE "String" (6:29)
+                LSQU "[" (6:35)
+                RSQU "]" (6:36)
+              IDENTIFIER "args" (6:38)
+          RPAR ")" (6:42)
+          Block
+            LCUR "{" (6:44)
+            StmtList
+              Statement
+                AssignStmt
+                  IDENTIFIER "scores" (7:9)
+                  LSQU "[" (7:15)
+                  Expression
+                    Comparison
+                      Additive
+                        Multiplicative
+                          Unary
+                            Postfix
+                              Primary
+                                NUMBER "0" (7:16)
+                  RSQU "]" (7:17)
+                  ASSIGN "=" (7:19)
+                  Expression
+                    Comparison
+                      Additive
+                        Multiplicative
+                          Unary
+                            Postfix
+                              Primary
+                                NUMBER "10" (7:21)
+                SEMICOLON ";" (7:23)
+            RCUR "}" (8:5)
+      Member
+        MethodDecl
+          Modifiers
+            PUBLIC "public" (10:5)
+          ReturnType
+            Type
+              BaseType
+                INT "int" (10:12)
+          MethodName
+            IDENTIFIER "add" (10:16)
+          LPAR "(" (10:19)
+          ParamList
+            Param
+              Type
+                BaseType
+                  INT "int" (10:20)
+              IDENTIFIER "a" (10:24)
+            COMMA "," (10:25)
+            Param
+              Type
+                BaseType
+                  INT "int" (10:27)
+              IDENTIFIER "b" (10:31)
+          RPAR ")" (10:32)
+          Block
+            LCUR "{" (10:34)
+            StmtList
+              Statement
+                ReturnStmt
+                  RETURN "return" (11:9)
+                  Expression
+                    Comparison
+                      Additive
+                        Multiplicative
+                          Unary
+                            Postfix
+                              Primary
+                                IDENTIFIER "a" (11:16)
+                        MATHOP "+" (11:18)
+                        Multiplicative
+                          Unary
+                            Postfix
+                              Primary
+                                IDENTIFIER "b" (11:20)
+                SEMICOLON ";" (11:21)
+            RCUR "}" (12:5)
+      Member
+        MethodDecl
+          Modifiers
+          ReturnType
+            VOID "void" (14:5)
+          MethodName
+            IDENTIFIER "reset" (14:10)
+          LPAR "(" (14:15)
+          ParamList
+          RPAR ")" (14:16)
+          Block
+            LCUR "{" (14:18)
+            StmtList
+              Statement
+                ReturnStmt
+                  RETURN "return" (15:9)
+                SEMICOLON ";" (15:15)
+            RCUR "}" (16:5)
+    RCUR "}" (17:1)
+  EOF "" (18:1)

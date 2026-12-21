@@ -1,0 +1,149 @@
+Syntax Analysis Successful.
+
+Program
+  ClassDecl
+    CLASS "class" (1:1)
+    IDENTIFIER "Calls" (1:7)
+    LCUR "{" (1:13)
+    MemberList
+      Member
+        MethodDecl
+          Modifiers
+            PUBLIC "public" (2:5)
+            STATIC "static" (2:12)
+          ReturnType
+            VOID "void" (2:19)
+          MethodName
+            MAIN "main" (2:24)
+          LPAR "(" (2:28)
+          ParamList
+          RPAR ")" (2:29)
+          Block
+            LCUR "{" (2:31)
+            StmtList
+              Statement
+                ExprStmt
+                  Expression
+                    Comparison
+                      Additive
+                        Multiplicative
+                          Unary
+                            Postfix
+                              Primary
+                                IDENTIFIER "print" (3:9)
+                              CallSuffix
+                                LPAR "(" (3:14)
+                                ArgList
+                                  Expression
+                                    Comparison
+                                      Additive
+                                        Multiplicative
+                                          Unary
+                                            Postfix
+                                              Primary
+                                                STRING ""hi"" (3:15)
+                                  COMMA "," (3:19)
+                                  Expression
+                                    Comparison
+                                      Additive
+                                        Multiplicative
+                                          Unary
+                                            Postfix
+                                              Primary
+                                                STRING "'c'" (3:21)
+                                  COMMA "," (3:24)
+                                  Expression
+                                    Comparison
+                                      Additive
+                                        Multiplicative
+                                          Unary
+                                            Postfix
+                                              Primary
+                                                BOOLEAN "true" (3:26)
+                                RPAR ")" (3:30)
+                SEMICOLON ";" (3:31)
+              Statement
+                ExprStmt
+                  Expression
+                    Comparison
+                      Additive
+                        Multiplicative
+                          Unary
+                            Postfix
+                              Primary
+                                IDENTIFIER "Math" (4:9)
+                              MemberSuffix
+                                DOT "." (4:13)
+                                IDENTIFIER "max" (4:14)
+                                LPAR "(" (4:17)
+                                ArgList
+                                  Expression
+                                    Comparison
+                                      Additive
+                                        Multiplicative
+                                          Unary
+                                            Postfix
+                                              Primary
+                                                IDENTIFIER "a" (4:18)
+                                  COMMA "," (4:19)
+                                  Expression
+                                    Comparison
+                                      Additive
+                                        Multiplicative
+                                          Unary
+                                            Postfix
+                                              Primary
+                                                IDENTIFIER "b" (4:21)
+                                RPAR ")" (4:22)
+                SEMICOLON ";" (4:23)
+              Statement
+                AssignStmt
+                  IDENTIFIER "y" (5:9)
+                  ASSIGN "=" (5:11)
+                  Expression
+                    Comparison
+                      Additive
+                        Multiplicative
+                          Unary
+                            Postfix
+                              Primary
+                                IDENTIFIER "obj" (5:13)
+                              MemberSuffix
+                                DOT "." (5:16)
+                                IDENTIFIER "list" (5:17)
+                              IndexSuffix
+                                LSQU "[" (5:21)
+                                Expression
+                                  Comparison
+                                    Additive
+                                      Multiplicative
+                                        Unary
+                                          Postfix
+                                            Primary
+                                              IDENTIFIER "i" (5:22)
+                                      MATHOP "+" (5:24)
+                                      Multiplicative
+                                        Unary
+                                          Postfix
+                                            Primary
+                                              NUMBER "1" (5:26)
+                                RSQU "]" (5:27)
+                SEMICOLON ";" (5:28)
+              Statement
+                ExprStmt
+                  Expression
+                    Comparison
+                      Additive
+                        Multiplicative
+                          Unary
+                            Postfix
+                              Primary
+                                IDENTIFIER "go" (6:9)
+                              CallSuffix
+                                LPAR "(" (6:11)
+                                ArgList
+                                RPAR ")" (6:12)
+                SEMICOLON ";" (6:13)
+            RCUR "}" (7:5)
+    RCUR "}" (8:1)
+  EOF "" (9:1)
