@@ -2,7 +2,7 @@
 
 CSCI415 - Compiler Design project. A complete Mini Java compiler front-end built from scratch in Python (Standard Library only):
 - **Phase 01 (Done):** Lexical Analysis (Scanner + Symbol Table)
-- **Phase 02 (Active — Due Dec 20, 2026):** Syntax Analysis (Recursive Descent Parser + Parse Tree + Panic-Mode Recovery)
+- **Phase 02 (DONE):** Syntax Analysis (Recursive Descent Parser + Parse Tree + Panic-Mode Recovery)
 - **Phase 03 (Active — Due Dec 20, 2026):** Semantic Analysis (Scoped Symbol Table + Type/Scope/Return Checks + Annotated Parse Tree)
 
 ---
@@ -205,9 +205,9 @@ Abstract interface to traverse the source code character by character:
   - Scope: `format_parse_tree()`, `format_parse_output()` (`Syntax Analysis Successful.` or errors), add `--phase lex|parse|semantic` to `src/main.py` without breaking Phase 01 tests.
 
 #### Wave 3 — Phase 02 QA, Report & Submission (Start Drafting Anytime; Final Run After `P2-2`, `P2-3`, `P2-4`)
-- [ ] **P2-5:** Phase 02 Test Programs, Verification & Brief Report — **Omar Walid** *(Depends on: `P2-2`, `P2-3`, `P2-4` | Can run in parallel with `P3-1`)*
+- [x] **P2-5:** Phase 02 Test Programs, Verification & Brief Report — **Omar Walid** *(Depends on: `P2-2`, `P2-3`, `P2-4` | Can run in parallel with `P3-1`)*
   - Files: `tests/phase2_programs.txt`, `tests/verify_phase2.py`, `tests/expected_phase2/`, `docs/report_phase2.html`, `report_phase2.pdf`
-  - Progress: test suite done (`python -X utf8 tests/verify_phase2.py` → 13/13). `docs/report_phase2.html` written. Still TODO: print it to `report_phase2.pdf` (browser Print → Save as PDF, A4), commit, then build `phase02-submission.zip`.
+  - Done: 13/13 golden programs (`python -X utf8 tests/verify_phase2.py`), `report_phase2.pdf` (2 A4 pages), `phase02-submission.zip` built from `main` with `git archive`.
   - Scope: Valid + syntax-error test suite, end-to-end verification, 1–2 page Phase 02 report, and `phase02-submission.zip`.
 
 ---
