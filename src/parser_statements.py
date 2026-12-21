@@ -124,7 +124,14 @@ def parse_assign_stmt(parser: Parser) -> ParseNode:
 
 def parse_expr_stmt(parser: Parser) -> ParseNode:
     node = ParseNode("ExprStmt")
-    node.add(parser.parse_expression())
+    expr = parser.parse_expression()
+    node.add(expr)
+
+    # Only x or x[i] can be assigned to, so things like "5 = x" or "f() = 1" end up here
+    if parser.check(TokenType.ASSIGN):
+        parser.error("assignment target", expr.first_token())
+        node.add(LeafNode(parser.advance()))
+        node.add(parser.parse_expression())
     return node
 
 
