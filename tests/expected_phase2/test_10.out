@@ -1,0 +1,3 @@
+Syntax Error: Expected 'expression' at line 3, column 17, but found ';'.
+Syntax Error: Expected ')' at line 4, column 22, but found 'x'.
+Syntax Error: Expected ';' at line 6, column 9, but found 'return'.

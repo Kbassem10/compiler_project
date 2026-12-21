@@ -206,7 +206,8 @@ Abstract interface to traverse the source code character by character:
 
 #### Wave 3 — Phase 02 QA, Report & Submission (Start Drafting Anytime; Final Run After `P2-2`, `P2-3`, `P2-4`)
 - [ ] **P2-5:** Phase 02 Test Programs, Verification & Brief Report — **Omar Walid** *(Depends on: `P2-2`, `P2-3`, `P2-4` | Can run in parallel with `P3-1`)*
-  - Files: `tests/phase2_programs.txt`, `tests/verify_phase2.py`, `docs/report_phase2.html`, `report_phase2.pdf`
+  - Files: `tests/phase2_programs.txt`, `tests/verify_phase2.py`, `tests/expected_phase2/`, `docs/report_phase2.html`, `report_phase2.pdf`
+  - Progress: test suite done (`python -X utf8 tests/verify_phase2.py` → 13/13). `docs/report_phase2.html` written. Still TODO: print it to `report_phase2.pdf` (browser Print → Save as PDF, A4), commit, then build `phase02-submission.zip`.
   - Scope: Valid + syntax-error test suite, end-to-end verification, 1–2 page Phase 02 report, and `phase02-submission.zip`.
 
 ---

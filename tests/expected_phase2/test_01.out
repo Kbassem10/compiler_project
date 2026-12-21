@@ -1,0 +1,118 @@
+Syntax Analysis Successful.
+
+Program
+  ClassDecl
+    CLASS "class" (1:1)
+    IDENTIFIER "Student" (1:7)
+    LCUR "{" (1:15)
+    MemberList
+      Member
+        MethodDecl
+          Modifiers
+            PUBLIC "public" (2:5)
+            STATIC "static" (2:12)
+          ReturnType
+            VOID "void" (2:19)
+          MethodName
+            MAIN "main" (2:24)
+          LPAR "(" (2:28)
+          ParamList
+          RPAR ")" (2:29)
+          Block
+            LCUR "{" (2:31)
+            StmtList
+              Statement
+                VarDecl
+                  Type
+                    BaseType
+                      INT "int" (3:9)
+                  IDENTIFIER "age" (3:13)
+                  ASSIGN "=" (3:17)
+                  Expression
+                    Comparison
+                      Additive
+                        Multiplicative
+                          Unary
+                            Postfix
+                              Primary
+                                NUMBER "20" (3:19)
+                SEMICOLON ";" (3:21)
+              Statement
+                VarDecl
+                  Type
+                    BaseType
+                      FLOAT "float" (4:9)
+                  IDENTIFIER "grade" (4:15)
+                  ASSIGN "=" (4:21)
+                  Expression
+                    Comparison
+                      Additive
+                        Multiplicative
+                          Unary
+                            Postfix
+                              Primary
+                                NUMBER "85.5" (4:23)
+                SEMICOLON ";" (4:27)
+              Statement
+                VarDecl
+                  Type
+                    BaseType
+                      STRING_TYPE "String" (5:9)
+                  IDENTIFIER "name" (5:16)
+                  ASSIGN "=" (5:21)
+                  Expression
+                    Comparison
+                      Additive
+                        Multiplicative
+                          Unary
+                            Postfix
+                              Primary
+                                STRING ""Ali"" (5:23)
+                SEMICOLON ";" (5:28)
+              Statement
+                IfStmt
+                  IF "if" (7:9)
+                  LPAR "(" (7:12)
+                  Expression
+                    Comparison
+                      Additive
+                        Multiplicative
+                          Unary
+                            Postfix
+                              Primary
+                                IDENTIFIER "grade" (7:13)
+                      LOGOP ">=" (7:19)
+                      Additive
+                        Multiplicative
+                          Unary
+                            Postfix
+                              Primary
+                                NUMBER "50" (7:22)
+                  RPAR ")" (7:24)
+                  Statement
+                    Block
+                      LCUR "{" (7:26)
+                      StmtList
+                        Statement
+                          AssignStmt
+                            IDENTIFIER "grade" (8:13)
+                            ASSIGN "=" (8:19)
+                            Expression
+                              Comparison
+                                Additive
+                                  Multiplicative
+                                    Unary
+                                      Postfix
+                                        Primary
+                                          IDENTIFIER "grade" (8:21)
+                                  MATHOP "+" (8:27)
+                                  Multiplicative
+                                    Unary
+                                      Postfix
+                                        Primary
+                                          NUMBER "5" (8:29)
+                          SEMICOLON ";" (8:30)
+                      RCUR "}" (9:9)
+            RCUR "}" (10:5)
+    RCUR "}" (11:1)
+  EOF "" (12:1)

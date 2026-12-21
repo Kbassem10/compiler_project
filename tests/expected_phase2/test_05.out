@@ -1,0 +1,79 @@
+Syntax Analysis Successful.
+
+Program
+  ClassDecl
+    CLASS "class" (1:1)
+    IDENTIFIER "Expr" (1:7)
+    LCUR "{" (1:12)
+    MemberList
+      Member
+        MethodDecl
+          Modifiers
+            PUBLIC "public" (2:5)
+            STATIC "static" (2:12)
+          ReturnType
+            VOID "void" (2:19)
+          MethodName
+            MAIN "main" (2:24)
+          LPAR "(" (2:28)
+          ParamList
+          RPAR ")" (2:29)
+          Block
+            LCUR "{" (2:31)
+            StmtList
+              Statement
+                AssignStmt
+                  IDENTIFIER "x" (3:9)
+                  ASSIGN "=" (3:11)
+                  Expression
+                    Comparison
+                      Additive
+                        Multiplicative
+                          Unary
+                            MATHOP "-" (3:13)
+                            Unary
+                              Postfix
+                                Primary
+                                  IDENTIFIER "a" (3:14)
+                        MATHOP "+" (3:16)
+                        Multiplicative
+                          Unary
+                            Postfix
+                              Primary
+                                IDENTIFIER "b" (3:18)
+                          MATHOP "*" (3:20)
+                          Unary
+                            Postfix
+                              Primary
+                                LPAR "(" (3:22)
+                                Expression
+                                  Comparison
+                                    Additive
+                                      Multiplicative
+                                        Unary
+                                          Postfix
+                                            Primary
+                                              IDENTIFIER "c" (3:23)
+                                      MATHOP "-" (3:25)
+                                      Multiplicative
+                                        Unary
+                                          Postfix
+                                            Primary
+                                              IDENTIFIER "d" (3:27)
+                                RPAR ")" (3:28)
+                          MATHOP "/" (3:30)
+                          Unary
+                            Postfix
+                              Primary
+                                NUMBER "2" (3:32)
+                      LOGOP "==" (3:34)
+                      Additive
+                        Multiplicative
+                          Unary
+                            Postfix
+                              Primary
+                                IDENTIFIER "e" (3:37)
+                SEMICOLON ";" (3:38)
+            RCUR "}" (4:5)
+    RCUR "}" (5:1)
+  EOF "" (6:1)

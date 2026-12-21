@@ -1,0 +1,133 @@
+Mini Java Compiler - Phase 02 test programs (Syntax Analyzer).
+Each test starts with a marker line "### TEST NN: label" and runs until the next marker.
+The expected output of test NN is in tests/expected_phase2/test_NN.out.
+Line numbers inside each test start again at 1.
+
+### TEST 01: sample program from the spec
+class Student {
+    public static void main() {
+        int age = 20;
+        float grade = 85.5;
+        String name = "Ali";
+
+        if (grade >= 50) {
+            grade = grade + 5;
+        }
+    }
+}
+
+### TEST 02: fields, arrays, params and main with args
+class Bank {
+    int count = 0;
+    public static float rate;
+    int[] scores;
+
+    public static void main(String[] args) {
+        scores[0] = 10;
+    }
+
+    public int add(int a, int b) {
+        return a + b;
+    }
+
+    void reset() {
+        return;
+    }
+}
+
+### TEST 03: while, for and nested blocks
+class Loops {
+    public static void main() {
+        int i = 0;
+        while (i < 10) {
+            i = i + 1;
+        }
+        for (int j = 0; j < 5; j = j + 1) {
+            {
+                i = i - j;
+            }
+        }
+        for (; ; ) {
+            return;
+        }
+    }
+}
+
+### TEST 04: dangling else binds to the nearest if
+class Dangle {
+    public static void main() {
+        if (a > 0)
+            if (b > 0)
+                x = 1;
+            else
+                x = 2;
+    }
+}
+
+### TEST 05: precedence, unary and parentheses
+class Expr {
+    public static void main() {
+        x = -a + b * (c - d) / 2 == e;
+    }
+}
+
+### TEST 06: method calls, member access and indexing
+class Calls {
+    public static void main() {
+        print("hi", 'c', true);
+        Math.max(a, b);
+        y = obj.list[i + 1];
+        go();
+    }
+}
+
+### TEST 07: error - missing semicolon
+class A {
+    public static void main() {
+        int x = 10
+        x = 5;
+    }
+}
+
+### TEST 08: error - missing right parenthesis
+class A {
+    public static void main() {
+        if (x > 1 {
+            x = 0;
+        }
+    }
+}
+
+### TEST 09: error - missing closing brace
+class A {
+    public static void main() {
+        int x = 1;
+    }
+
+### TEST 10: error - several errors recovered in one run
+class A {
+    public static void main() {
+        int x = ;
+        while (x < 3 x = x + 1;
+        float y = 2.5
+        return;
+    }
+}
+
+### TEST 11: error - lexical and syntax errors together
+class A {
+    public static void main() {
+        int x = 5 @ 3;
+        int y = 2
+    }
+}
+
+### TEST 12: error - invalid assignment target
+class A {
+    public static void main() {
+        5 = x;
+        go() = 1;
+    }
+}
+
+### TEST 13: error - empty program
