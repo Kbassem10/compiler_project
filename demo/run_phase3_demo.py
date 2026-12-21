@@ -22,7 +22,7 @@ def run_semantic(path: Path) -> None:
 def main() -> None:
     # If the user passes a custom file, run only that file
     if len(sys.argv) > 1:
-        run_semantic(Path(sys.argv[1]))
+        run_semantic(Path(sys.argv[1]).resolve())
         return
 
     for title, path in DEMO_FILES:
