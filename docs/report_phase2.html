@@ -4,152 +4,135 @@
 <meta charset="utf-8">
 <title>Mini Java Compiler - Phase 02 Report</title>
 <style>
-  @page { size: A4; margin: 1.4cm 1.6cm; }
-  body { font-family: "Liberation Sans", Arial, sans-serif; font-size: 9pt; line-height: 1.25; }
-  h1, h2 { font-family: "Liberation Sans", Arial, sans-serif; }
-  h1 { font-size: 15pt; margin: 0 0 2pt 0; }
-  h2 { font-size: 11pt; margin: 9pt 0 3pt 0; color: #1f3b6e; border-bottom: 1px solid #1f3b6e; }
-  p, li { margin: 2pt 0; }
-  ul { margin: 2pt 0 2pt 0; }
-  table { border-collapse: collapse; width: 100%; }
-  td, th { border: 1px solid #999999; padding: 2pt 4pt; vertical-align: top; font-size: 8.5pt; }
-  th { background: #e4e9f2; text-align: left; }
-  td.plain { border: none; padding: 0 4pt 0 0; }
-  code, pre { font-family: "Liberation Mono", "Courier New", monospace; font-size: 7.8pt; }
-  pre { margin: 1pt 0; background: #f4f4f4; padding: 3pt; }
-  pre.small { font-size: 7.2pt; }
-  .sub { font-size: 9.5pt; color: #333333; }
+  @page { size: A4; margin: 1.5cm 1.6cm; }
+  body { font-family: Arial, Helvetica, sans-serif; font-size: 9.5pt; line-height: 1.35; color: #111; }
+  h1 { font-size: 15pt; margin: 0 0 3pt 0; }
+  h2 { font-size: 11pt; margin: 11pt 0 4pt 0; color: #1f3b6e; border-bottom: 1px solid #1f3b6e; padding-bottom: 1pt; }
+  p, li { margin: 2.5pt 0; }
+  ul { margin: 2pt 0; padding-left: 16pt; }
+  table { border-collapse: collapse; width: 100%; margin: 4pt 0; }
+  td, th { border: 1px solid #bbb; padding: 3pt 5pt; vertical-align: top; font-size: 8.8pt; }
+  th { background: #e8edf5; text-align: left; }
+  td.plain { border: none; padding: 0 6pt 0 0; }
+  code, pre { font-family: Menlo, Consolas, monospace; font-size: 8pt; }
+  pre { margin: 2pt 0; background: #f5f6f8; padding: 4pt 6pt; border: 1px solid #e0e3e8; }
+  pre.small { font-size: 7.4pt; line-height: 1.25; }
+  .sub { font-size: 9pt; color: #444; margin-bottom: 6pt; }
   pre, table, tr { page-break-inside: avoid; }
 </style>
 </head>
 <body>
 
 <h1>Mini Java Compiler &mdash; Phase 02: Syntax Analyzer</h1>
-<p class="sub"><b>CSCI415 &ndash; Compiler Design, Fall 2026</b> &nbsp;|&nbsp; Team: Karim Bassem (231000797), Omar Walid Khalafallah (231000554), Ahmed Khaled Shalaby (231000514), Mahmoud Farag (231002115), Ali Essam (231001040)</p>
-<p>The parser is a hand-written <b>recursive descent</b> parser in Python 3.10+ using only the standard library (no Yacc, Bison, ANTLR, PLY or Lark).
-It takes the Phase 01 token list (always ending in EOF), builds a <b>concrete parse tree</b> that shows every grammar derivation, and reports all syntax errors in one run
-using panic-mode recovery. Run it with <code>python -m src --phase parse program.java</code>.</p>
+<p class="sub"><b>CSCI415 &ndash; Compiler Design, Fall 2026</b> &nbsp;|&nbsp; Karim Bassem (231000797), Omar Walid Khalafallah (231000554), Ahmed Khaled Shalaby (231000514), Mahmoud Farag (231002115), Ali Essam (231001040)</p>
+<p>A hand-written <b>Recursive Descent Parser</b> in Python 3.10+ (standard library only). It consumes the Phase 01 token stream, builds a <b>concrete Parse Tree</b>, and recovers from syntax errors in one run. Run: <code>python -m src --phase parse program.java</code>.</p>
 
-<h2>1. Grammar (EBNF, no left recursion)</h2>
+<h2>1. Formal Grammar (EBNF, Left-Recursion Free)</h2>
 <table border="0" cellspacing="0" cellpadding="0"><tr>
 <td class="plain" valign="top" width="50%">
-<pre class="small">Program      -&gt; ClassDecl { ClassDecl } EOF
-ClassDecl    -&gt; CLASS IDENTIFIER LCUR MemberList RCUR
-MemberList   -&gt; { Member }
-Member       -&gt; FieldDecl | MethodDecl
-Modifiers    -&gt; { PUBLIC | STATIC }
-BaseType     -&gt; INT | FLOAT | BOOLEAN("boolean")
-              | CHAR | STRING_TYPE
-Type         -&gt; BaseType [ LSQU RSQU ]
-ReturnType   -&gt; VOID | Type
-MethodName   -&gt; IDENTIFIER | MAIN
-FieldDecl    -&gt; Modifiers Type IDENTIFIER
-                [ ASSIGN Expression ] SEMICOLON
-MethodDecl   -&gt; Modifiers ReturnType MethodName
-                LPAR ParamList RPAR Block
-ParamList    -&gt; [ Param { COMMA Param } ]
-Param        -&gt; Type IDENTIFIER
-Block        -&gt; LCUR StmtList RCUR
-StmtList     -&gt; { Statement }
-Statement    -&gt; VarDecl SEMICOLON | AssignStmt SEMICOLON
-              | ExprStmt SEMICOLON | ReturnStmt SEMICOLON
-              | IfStmt | WhileStmt | ForStmt | Block
-VarDecl      -&gt; Type IDENTIFIER [ ASSIGN Expression ]</pre></td>
+<pre class="small">Program        -&gt; ClassDecl { ClassDecl } EOF
+ClassDecl      -&gt; CLASS IDENTIFIER LCUR MemberList RCUR
+MemberList     -&gt; { Member }
+Member         -&gt; FieldDecl | MethodDecl
+Modifiers      -&gt; { PUBLIC | STATIC }
+BaseType       -&gt; INT | FLOAT | BOOLEAN("boolean")
+                | CHAR | STRING_TYPE
+Type           -&gt; BaseType [ LSQU RSQU ]
+ReturnType     -&gt; VOID | Type
+MethodName     -&gt; IDENTIFIER | MAIN
+FieldDecl      -&gt; Modifiers Type IDENTIFIER
+                  [ ASSIGN Expression ] SEMICOLON
+MethodDecl     -&gt; Modifiers ReturnType MethodName
+                  LPAR ParamList RPAR Block
+ParamList      -&gt; [ Param { COMMA Param } ]
+Param          -&gt; Type IDENTIFIER
+Block          -&gt; LCUR StmtList RCUR
+StmtList       -&gt; { Statement }
+Statement      -&gt; VarDecl SEMICOLON | AssignStmt SEMICOLON
+                | ExprStmt SEMICOLON | ReturnStmt SEMICOLON
+                | IfStmt | WhileStmt | ForStmt | Block
+VarDecl        -&gt; Type IDENTIFIER [ ASSIGN Expression ]</pre></td>
 <td class="plain" valign="top">
-<pre class="small">AssignStmt   -&gt; IDENTIFIER [ LSQU Expression RSQU ]
-                ASSIGN Expression
-ExprStmt     -&gt; Expression
-ReturnStmt   -&gt; RETURN [ Expression ]
-IfStmt       -&gt; IF LPAR Expression RPAR Statement
-                [ ELSE Statement ]
-WhileStmt    -&gt; WHILE LPAR Expression RPAR Statement
-ForStmt      -&gt; FOR LPAR ForInit SEMICOLON [ Expression ]
-                SEMICOLON ForUpdate RPAR Statement
-ForInit      -&gt; VarDecl | AssignStmt | ExprStmt | &epsilon;
-ForUpdate    -&gt; AssignStmt | ExprStmt | &epsilon;
-Expression   -&gt; Comparison
-Comparison   -&gt; Additive { LOGOP Additive }
-Additive     -&gt; Multiplicative { ("+"|"-") Multiplicative }
+<pre class="small">AssignStmt     -&gt; IDENTIFIER [ LSQU Expression RSQU ]
+                  ASSIGN Expression
+ExprStmt       -&gt; Expression
+ReturnStmt     -&gt; RETURN [ Expression ]
+IfStmt         -&gt; IF LPAR Expression RPAR Statement
+                  [ ELSE Statement ]
+WhileStmt      -&gt; WHILE LPAR Expression RPAR Statement
+ForStmt        -&gt; FOR LPAR ForInit SEMICOLON [ Expression ]
+                  SEMICOLON ForUpdate RPAR Statement
+ForInit        -&gt; VarDecl | AssignStmt | ExprStmt | &epsilon;
+ForUpdate      -&gt; AssignStmt | ExprStmt | &epsilon;
+Expression     -&gt; Comparison
+Comparison     -&gt; Additive { LOGOP Additive }
+Additive       -&gt; Multiplicative { ("+"|"-") Multiplicative }
 Multiplicative -&gt; Unary { ("*"|"/") Unary }
-Unary        -&gt; ("+"|"-") Unary | Postfix
-Postfix      -&gt; Primary { CallSuffix | IndexSuffix
-                          | MemberSuffix }
-CallSuffix   -&gt; LPAR ArgList RPAR
-IndexSuffix  -&gt; LSQU Expression RSQU
-MemberSuffix -&gt; DOT IDENTIFIER [ LPAR ArgList RPAR ]
-ArgList      -&gt; [ Expression { COMMA Expression } ]
-Primary      -&gt; NUMBER | STRING | BOOLEAN("true"|"false")
-              | IDENTIFIER | LPAR Expression RPAR</pre></td>
+Unary          -&gt; ("+"|"-") Unary | Postfix
+Postfix        -&gt; Primary { CallSuffix | IndexSuffix
+                            | MemberSuffix }
+CallSuffix     -&gt; LPAR ArgList RPAR
+IndexSuffix    -&gt; LSQU Expression RSQU
+MemberSuffix   -&gt; DOT IDENTIFIER [ LPAR ArgList RPAR ]
+ArgList        -&gt; [ Expression { COMMA Expression } ]
+Primary        -&gt; NUMBER | STRING | BOOLEAN("true"|"false")
+                | IDENTIFIER | LPAR Expression RPAR</pre></td>
 </tr></table>
 <ul>
-  <li><b>Precedence</b> (lowest to highest): comparison <code>== != &lt; &gt; &lt;= &gt;=</code> &rarr; <code>+ -</code> &rarr; <code>* /</code> &rarr; unary <code>+ -</code> &rarr; postfix <code>f()</code>, <code>a[i]</code>, <code>a.b</code> &rarr; primary. Each level is one rule, so a higher level is always deeper in the tree.</li>
-  <li><b>Left recursion removed:</b> <code>E -&gt; E + T | T</code> is rewritten as <code>E -&gt; T { + T }</code>; the <code>{ }</code> becomes a <code>while</code> loop that builds the operators left-associatively.</li>
-  <li><b>Dangling else:</b> <code>IfStmt</code> takes an <code>else</code> as soon as it sees one, so the <code>else</code> always belongs to the nearest unmatched <code>if</code>.</li>
-  <li><b>Phase 01 quirk:</b> <code>boolean</code>, <code>true</code> and <code>false</code> are all BOOLEAN tokens, so the parser checks the lexeme: <code>"boolean"</code> is a type, <code>"true"</code>/<code>"false"</code> are literals.</li>
+  <li><b>Precedence (low &rarr; high):</b> <code>LOGOP</code> &rarr; <code>+ -</code> &rarr; <code>* /</code> &rarr; unary <code>+ -</code> &rarr; postfix <code>f()</code>, <code>a[i]</code>, <code>a.b</code> &rarr; primary.</li>
+  <li><b>No left recursion:</b> <code>E -&gt; E + T | T</code> is rewritten as <code>E -&gt; T { + T }</code> (implemented as a left-associative <code>while</code> loop).</li>
+  <li><b>Dangling else:</b> <code>IfStmt</code> greedily consumes an immediate <code>else</code>, binding it to the nearest unmatched <code>if</code>.</li>
+  <li><b>Boolean token disambiguation:</b> checks <code>lexeme == "boolean"</code> for types vs. <code>"true"</code>/<code>"false"</code> for literals.</li>
 </ul>
 
-<h2>2. Why Recursive Descent</h2>
+<h2>2. Parsing Technique: Recursive Descent</h2>
 <ul>
-  <li><b>One function per non-terminal</b> (<code>parse_class_decl</code>, <code>parse_if_stmt</code>, <code>parse_additive</code>, ...): the code has the same shape as the grammar, so it is easy to check, test and explain. No parser generator is allowed, and a hand-made LR table would be much harder to write and debug.</li>
-  <li><b>The grammar is LL:</b> after removing left recursion, the next token almost always picks the rule (<code>IF</code> &rarr; IfStmt, a base type &rarr; VarDecl, <code>LCUR</code> &rarr; Block). Only two places need more: a member is a method if <code>LPAR</code> follows the name, and a statement is an assignment if <code>IDENTIFIER</code> (or <code>IDENTIFIER[...]</code>) is followed by <code>=</code>. There is no backtracking.</li>
-  <li><b>Easy error recovery:</b> every function knows what it expected, so it can report a precise message and choose where to resume.</li>
+  <li><b>Direct 1-to-1 grammar mapping:</b> each non-terminal is one method (<code>parse_class_decl</code>, <code>parse_if_stmt</code>, <code>parse_additive</code>), making it simple to build and debug without parser generators.</li>
+  <li><b>LL with zero backtracking:</b> 1-token lookahead selects almost every rule; only <code>Member</code> (check for <code>(</code> after name) and <code>AssignStmt</code> (check for <code>=</code> after target) inspect one extra token.</li>
+  <li><b>Clear error context:</b> each method knows the exact token it expects and where to resume on error.</li>
 </ul>
 
-<h2>3. Parse Tree Classes (<code>src/parse_tree.py</code>)</h2>
+<h2>3. Parse Tree Structure (<code>src/parse_tree.py</code>)</h2>
 <table border="1" cellspacing="0" cellpadding="3">
-  <tr><th width="14%">Class</th><th width="40%">Fields</th><th>Role</th></tr>
-  <tr><td><code>ParseNode</code></td><td><code>rule: str</code>, <code>children: list[ParseNode | LeafNode]</code>, <code>inferred_type</code>, <code>symbol_ref</code></td><td>One grammar rule application (e.g. <code>IfStmt</code>). Helpers: <code>add(child)</code>, <code>first_token()</code>.</td></tr>
-  <tr><td><code>LeafNode</code></td><td><code>token: Token</code>, <code>inferred_type</code>, <code>symbol_ref</code></td><td>One terminal, kept with its line and column.</td></tr>
-  <tr><td><code>ParseError</code></td><td><code>message</code>, <code>line</code>, <code>column</code> (frozen dataclass in <code>src/errors.py</code>)</td><td>One syntax error. Named <code>ParseError</code> so it does not hide Python's built-in <code>SyntaxError</code>.</td></tr>
+  <tr><th width="16%">Class</th><th width="42%">Fields</th><th>Role</th></tr>
+  <tr><td><code>ParseNode</code></td><td><code>rule</code>, <code>children</code>, <code>inferred_type</code>, <code>symbol_ref</code></td><td>Non-terminal derivation node (e.g. <code>IfStmt</code>).</td></tr>
+  <tr><td><code>LeafNode</code></td><td><code>token</code>, <code>inferred_type</code>, <code>symbol_ref</code></td><td>Terminal token with source <code>(line, column)</code>.</td></tr>
+  <tr><td><code>ParseError</code></td><td><code>message</code>, <code>line</code>, <code>column</code> (<code>src/errors.py</code>)</td><td>Syntax error diagnostic (avoids Python's <code>SyntaxError</code>).</td></tr>
 </table>
-<p>It is a <b>parse tree, not an AST</b>: every rule appears as a node even when it has one child (<code>Expression &gt; Comparison &gt; Additive &gt; ...</code>), so the printed tree shows the full derivation. <code>inferred_type</code> and <code>symbol_ref</code> are empty now and will be filled by Phase 03 to make the annotated tree.</p>
-<p><b>Code layout:</b> <code>parser.py</code> (token helpers <code>peek</code>, <code>advance</code>, <code>match</code>, <code>expect</code>, <code>error</code>, <code>synchronize</code>; program, class and member rules), <code>parser_statements.py</code>, <code>parser_expressions.py</code>, and <code>parse_formatter.py</code> (prints the tree, two spaces per level).</p>
+<p>Every grammar rule appears as a node (concrete parse tree, not an AST), printed indented by <code>parse_formatter.py</code>. The empty <code>inferred_type</code> and <code>symbol_ref</code> fields are filled in Phase 03.</p>
+
 <table border="0" cellspacing="0" cellpadding="0"><tr>
-<td class="plain" valign="top" width="34%"><b>Sample input</b>
+<td class="plain" valign="top" width="38%"><b>Sample valid input</b>
 <pre class="small">class Student {
     public static void main() {
         int age = 20;
     }
 }</pre></td>
-<td class="plain" valign="top"><b>Output</b> (shortened; full output in <code>tests/expected_phase2/test_01.out</code>)
+<td class="plain" valign="top"><b>Output</b> (excerpt)
 <pre class="small">Syntax Analysis Successful.
 
 Program
   ClassDecl
     CLASS "class" (1:1)
     IDENTIFIER "Student" (1:7)
-    LCUR "{" (1:15)
-    MemberList
-      Member
-        MethodDecl
-          Modifiers ... ReturnType ... MethodName ...
-          Block
-            StmtList
-              Statement
-                VarDecl
-                  Type
-                    BaseType
-                      INT "int" (3:9)
-                  IDENTIFIER "age" (3:13)
-                  ASSIGN "=" (3:17)
-                  Expression &gt; ... &gt; Primary
-                    NUMBER "20" (3:19)
-                SEMICOLON ";" (3:21)
-  ...</pre></td>
+    ...
+      VarDecl
+        Type &gt; BaseType &gt; INT "int" (3:9)
+        IDENTIFIER "age" (3:13)
+        ASSIGN "=" (3:17)
+        Expression &gt; ... &gt; NUMBER "20" (3:19)
+      SEMICOLON ";" (3:21)</pre></td>
 </tr></table>
 
-<h2>4. Error Detection &amp; Recovery</h2>
+<h2 style="page-break-before: always; margin-top: 0;">4. Syntax Error Detection &amp; Panic-Mode Recovery</h2>
 <ul>
-  <li><b>Detection:</b> <code>expect(type)</code> consumes the token if it matches; if not, <code>error()</code> records
-  <code>Syntax Error: Expected '&lt;expected&gt;' at line L, column C, but found '&lt;found&gt;'.</code> using the position of the token actually found (<code>'EOF'</code> at end of file). Errors are stored in a list, never raised, so parsing always reaches the end.</li>
-  <li><b>Panic mode:</b> <code>synchronize()</code> skips tokens until it reaches a <b>sync token</b>:
-  <code>;</code> <code>}</code> <code>if</code> <code>while</code> <code>for</code> <code>return</code> <code>class</code> <code>public</code> <code>static</code> <code>void</code> <code>int</code> <code>float</code> <code>char</code> <code>String</code> <code>boolean</code> EOF.
-  A <code>;</code> is consumed so the next statement starts cleanly; a <code>}</code> or a statement/member starter is <b>not</b> consumed, so the enclosing block, method or class can still close properly.</li>
-  <li><b>Local repairs:</b> a missing <code>)</code> or <code>]</code> is reported, then stray tokens are skipped up to the closer or a sync token (a missing <code>}</code> at the end gives <code>but found 'EOF'</code>); a left side that cannot be assigned to (<code>5 = x;</code>, <code>f() = 1;</code>) is reported once and the rest of the statement is still read, so no follow-up errors appear.</li>
-  <li><b>Output:</b> lexical errors are printed first, then syntax errors in source order. <code>Syntax Analysis Successful.</code> and the tree are printed only when there are no errors.</li>
+  <li><b>Detection:</b> <code>expect(type)</code> records <code>Syntax Error: Expected '&lt;expected&gt;' at line L, column C, but found '&lt;found&gt;'.</code> in an error list without crashing (Phase 01 lexical errors are reported first).</li>
+  <li><b>Panic-mode recovery:</b> <code>synchronize()</code> skips tokens until a sync token (<code>;</code>, <code>}</code>, <code>if</code>, <code>while</code>, <code>for</code>, <code>return</code>, <code>class</code>, modifiers, type keywords, or <code>EOF</code>). It consumes <code>;</code> to start the next statement cleanly, and leaves <code>}</code> or starters for the enclosing rule.</li>
+  <li><b>Verification:</b> 13/13 golden cases in <code>tests/phase2_programs.txt</code> and all unit suites pass.</li>
 </ul>
+
 <table border="0" cellspacing="0" cellpadding="0"><tr>
-<td class="plain" valign="top" width="34%"><b>Input with three errors</b>
+<td class="plain" valign="top" width="38%"><b>Multi-error input</b>
 <pre class="small">class A {
     public static void main() {
         int x = ;
@@ -158,18 +141,11 @@ Program
         return;
     }
 }</pre></td>
-<td class="plain" valign="top"><b>Output</b> (all three reported in one run)
+<td class="plain" valign="top"><b>Output</b> (all 3 reported in one run)
 <pre class="small">Syntax Error: Expected 'expression' at line 3, column 17, but found ';'.
 Syntax Error: Expected ')' at line 4, column 22, but found 'x'.
 Syntax Error: Expected ';' at line 6, column 9, but found 'return'.</pre></td>
 </tr></table>
-
-<h2>5. Testing &amp; Known Limitations</h2>
-<ul>
-  <li><b>Tests:</b> <code>tests/phase2_programs.txt</code> holds 13 labelled programs: the spec sample, fields/arrays/parameters, loops, dangling else, precedence, calls and indexing, plus missing <code>;</code>, <code>)</code> and <code>}</code>, several errors in one file, lexical and syntax errors together, invalid assignment targets, and an empty file.
-  <code>python -X utf8 tests/verify_phase2.py</code> compares each against <code>tests/expected_phase2/</code>: <b>13/13 pass</b>. 25 unit tests (<code>tests/test_p2_*.py</code>) cover the core parser, statements, expressions, formatter and CLI, and all Phase 01 tests still pass.</li>
-  <li><b>Limitations:</b> a missing <code>;</code> is reported at the next token, which can be on the following line; only 1D arrays; no <code>!</code>, <code>&amp;&amp;</code> or <code>||</code> (not Mini Java tokens); <code>a.b = x</code> is rejected because only <code>x</code> and <code>x[i]</code> can be assigned to.</li>
-</ul>
 
 </body>
 </html>
