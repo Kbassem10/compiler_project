@@ -167,7 +167,7 @@ Syntax Error: Expected ';' at line 6, column 9, but found 'return'.</pre></td>
 <h2>5. Testing &amp; Known Limitations</h2>
 <ul>
   <li><b>Tests:</b> <code>tests/phase2_programs.txt</code> holds 13 labelled programs: the spec sample, fields/arrays/parameters, loops, dangling else, precedence, calls and indexing, plus missing <code>;</code>, <code>)</code> and <code>}</code>, several errors in one file, lexical and syntax errors together, invalid assignment targets, and an empty file.
-  <code>python -X utf8 tests/verify_phase2.py</code> compares each against <code>tests/expected_phase2/</code>: <b>13/13 pass</b>. 24 unit tests (<code>tests/test_p2_*.py</code>) cover the core parser, statements, expressions, formatter and CLI, and all Phase 01 tests still pass.</li>
+  <code>python -X utf8 tests/verify_phase2.py</code> compares each against <code>tests/expected_phase2/</code>: <b>13/13 pass</b>. 25 unit tests (<code>tests/test_p2_*.py</code>) cover the core parser, statements, expressions, formatter and CLI, and all Phase 01 tests still pass.</li>
   <li><b>Limitations:</b> a missing <code>;</code> is reported at the next token, which can be on the following line; only 1D arrays; no <code>!</code>, <code>&amp;&amp;</code> or <code>||</code> (not Mini Java tokens); <code>a.b = x</code> is rejected because only <code>x</code> and <code>x[i]</code> can be assigned to.</li>
 </ul>
 
