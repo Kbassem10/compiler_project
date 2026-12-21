@@ -22,6 +22,7 @@ compiler_project/
 │   ├── parse_formatter.py    # P2-4 parse tree & syntax output formatter
 │   ├── scoped_symbol_table.py # P3-1 hierarchical scoped symbol table & type helpers
 │   ├── semantic_analyzer.py   # P3-1 Pass 1 registration, main check & Pass 2 orchestrator
+│   ├── semantic_types.py      # P3-2 expression type checker, + String concat & tree annotator
 │   ├── semantic_statements.py # P3-3 statement semantics & definite-return analysis
 │   ├── semantic_formatter.py  # P3-4 symbol table dump & annotated parse tree formatter
 │   ├── cursor.py       # SourceCursor interface & FileCursor / StringCursor
@@ -48,6 +49,7 @@ compiler_project/
 │   ├── test_p2_expressions.py # P2-3 expression parser test suite
 │   ├── test_p2_formatter.py   # P2-4 parse formatter & CLI test suite
 │   ├── test_p3_scopes.py      # P3-1 scoped symbol table & Pass 1 test suite
+│   ├── test_p3_types.py       # P3-2 expression type checker & annotator test suite
 │   ├── test_p3_statements.py  # P3-3 statement semantics & return-path test suite
 │   └── test_p3_formatter.py   # P3-4 semantic formatter & CLI test suite
 ├── report.pdf          # Phase 01 report (2 pages)
@@ -94,6 +96,7 @@ python -X utf8 tests/test_p2_statements.py
 python -X utf8 tests/test_p2_expressions.py
 python -X utf8 tests/test_p2_formatter.py
 python -X utf8 tests/test_p3_scopes.py
+python -X utf8 tests/test_p3_types.py
 python -X utf8 tests/test_p3_statements.py
 python -X utf8 tests/test_p3_formatter.py
 
@@ -235,7 +238,7 @@ Abstract interface to traverse the source code character by character:
   - Scope: `SemanticSymbol`, `Scope`, `ScopedSymbolTable` (scope archiving in `all_scopes`, field shadowing vs same-method redeclaration, method signatures), `is_assignable()`, `ERROR_TYPE`, Pass 1 registration, `public static void main` check.
 
 #### Wave 5 — Can Run in Parallel (Start Immediately After `P3-1` Merges)
-- [ ] **P3-2:** Expression Type Checker, `+` String Concat & Tree Annotator — **Mahmoud Farag** *(Depends on: `P3-1` | Parallel with `P3-3`, `P3-4`)*
+- [x] **P3-2:** Expression Type Checker, `+` String Concat & Tree Annotator — **Mahmoud Farag** *(Depends on: `P3-1` | Parallel with `P3-3`, `P3-4`)*
   - Files: `src/semantic_types.py`, `tests/test_p3_types.py`
   - Scope: Literal typing (`int`, `float`, `String`, single-char `char`, `boolean`), `MATHOP` + `+` String concatenation, `LOGOP`, unary `+/-`, array indexing, method call arg checking, `ERROR_TYPE` propagation, annotating `inferred_type` & `symbol_ref` on nodes.
 - [x] **P3-3:** Statement Semantics, Return-Path Analysis & Full Integration — **Ali Essam** *(Depends on: `P3-1` | Parallel with `P3-2`, `P3-4`)*
