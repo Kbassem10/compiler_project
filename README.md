@@ -19,6 +19,8 @@ compiler_project/
 │   ├── parser.py       # P2-1 core recursive descent parser & parse(source)
 │   ├── parser_statements.py  # P2-2 statements & control flow parser
 │   ├── parser_expressions.py # P2-3 expression parser (precedence, calls, arrays)
+│   ├── scoped_symbol_table.py # P3-1 hierarchical scoped symbol table & type helpers
+│   ├── semantic_analyzer.py   # P3-1 Pass 1 registration, main check & Pass 2 orchestrator
 │   ├── cursor.py       # SourceCursor interface & FileCursor / StringCursor
 │   ├── conventions.py  # Keywords, operators, and delimiters maps
 │   ├── scanners.py     # Task 3 word, number & string sub-scanners
@@ -40,7 +42,8 @@ compiler_project/
 │   ├── test_task7.py     # Task 7 lexer pipeline integration test suite
 │   ├── test_p2_core.py   # P2-1 core parser test suite
 │   ├── test_p2_statements.py  # P2-2 statement parser test suite
-│   └── test_p2_expressions.py # P2-3 expression parser test suite
+│   ├── test_p2_expressions.py # P2-3 expression parser test suite
+│   └── test_p3_scopes.py      # P3-1 scoped symbol table & Pass 1 test suite
 ├── report.pdf          # Phase 01 report (2 pages)
 ├── README.md
 ├── docs/               # Notes + report source (repo only, not in the submission zip)
@@ -81,6 +84,7 @@ python -X utf8 tests/test_task7.py
 python -X utf8 tests/test_p2_core.py
 python -X utf8 tests/test_p2_statements.py
 python -X utf8 tests/test_p2_expressions.py
+python -X utf8 tests/test_p3_scopes.py
 
 # Check every program in tests/test_programs.txt against tests/expected/
 python tests/verify.py
@@ -215,7 +219,7 @@ Abstract interface to traverse the source code character by character:
 ### Phase 03 — Semantic Analysis (Due Dec 20, 2026)
 
 #### Wave 4 — Must Be Done Before Other Phase 03 Tasks (Can Run in Parallel with `P2-5`)
-- [ ] **P3-1:** Scoped Symbol Table & Pass 1 / Orchestrator — **Karim Bassem** *(Depends on: `P2-1` | Can start right after Phase 02 parser merges)*
+- [x] **P3-1:** Scoped Symbol Table & Pass 1 / Orchestrator — **Karim Bassem** *(Depends on: `P2-1` | Can start right after Phase 02 parser merges)*
   - Files: `src/scoped_symbol_table.py`, `src/semantic_analyzer.py`, `tests/test_p3_scopes.py`
   - Scope: `SemanticSymbol`, `Scope`, `ScopedSymbolTable` (scope archiving in `all_scopes`, field shadowing vs same-method redeclaration, method signatures), `is_assignable()`, `ERROR_TYPE`, Pass 1 registration, `public static void main` check.
 
