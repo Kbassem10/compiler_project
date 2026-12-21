@@ -19,8 +19,10 @@ compiler_project/
 │   ├── parser.py       # P2-1 core recursive descent parser & parse(source)
 │   ├── parser_statements.py  # P2-2 statements & control flow parser
 │   ├── parser_expressions.py # P2-3 expression parser (precedence, calls, arrays)
+│   ├── parse_formatter.py    # P2-4 parse tree & syntax output formatter
 │   ├── scoped_symbol_table.py # P3-1 hierarchical scoped symbol table & type helpers
 │   ├── semantic_analyzer.py   # P3-1 Pass 1 registration, main check & Pass 2 orchestrator
+│   ├── semantic_formatter.py  # P3-4 symbol table dump & annotated parse tree formatter
 │   ├── cursor.py       # SourceCursor interface & FileCursor / StringCursor
 │   ├── conventions.py  # Keywords, operators, and delimiters maps
 │   ├── scanners.py     # Task 3 word, number & string sub-scanners
@@ -43,7 +45,9 @@ compiler_project/
 │   ├── test_p2_core.py   # P2-1 core parser test suite
 │   ├── test_p2_statements.py  # P2-2 statement parser test suite
 │   ├── test_p2_expressions.py # P2-3 expression parser test suite
-│   └── test_p3_scopes.py      # P3-1 scoped symbol table & Pass 1 test suite
+│   ├── test_p2_formatter.py   # P2-4 parse formatter & CLI test suite
+│   ├── test_p3_scopes.py      # P3-1 scoped symbol table & Pass 1 test suite
+│   └── test_p3_formatter.py   # P3-4 semantic formatter & CLI test suite
 ├── report.pdf          # Phase 01 report (2 pages)
 ├── README.md
 ├── docs/               # Notes + report source (repo only, not in the submission zip)
@@ -69,10 +73,12 @@ python -m compileall -q src
 ## How to Run
 
 ```bash
-# Scan a Mini Java file
+# Scan, parse, or semantically analyze a Mini Java file
 python -m src path/to/program.java
+python -m src --phase parse path/to/program.java
+python -m src --phase semantic path/to/program.java
 python -m src program.java -o result.txt   # save the output to a file
-python -m src program.java --strict        # exit code 1 if lexical errors were found
+python -m src program.java --strict        # exit code 1 if any error was found
 
 # Run tests (-X utf8 is needed on Windows consoles)
 python -X utf8 tests/test_task2.py
@@ -84,7 +90,9 @@ python -X utf8 tests/test_task7.py
 python -X utf8 tests/test_p2_core.py
 python -X utf8 tests/test_p2_statements.py
 python -X utf8 tests/test_p2_expressions.py
+python -X utf8 tests/test_p2_formatter.py
 python -X utf8 tests/test_p3_scopes.py
+python -X utf8 tests/test_p3_formatter.py
 
 # Check every program in tests/test_programs.txt against tests/expected/
 python tests/verify.py
@@ -230,7 +238,7 @@ Abstract interface to traverse the source code character by character:
 - [ ] **P3-3:** Statement Semantics, Return-Path Analysis & Full Integration — **Ali Essam** *(Depends on: `P3-1` | Parallel with `P3-2`, `P3-4`)*
   - Files: `src/semantic_statements.py`, `tests/test_p3_statements.py`
   - Scope: `VarDecl`/`AssignStmt` compatibility, `boolean` conditions (`if`/`while`/`for`), isolated `for`-loop scope, `ReturnStmt` checks (`void` vs non-`void`), definite-return path analysis, full `analyze(source)` integration.
-- [ ] **P3-4:** Symbol Table Dump & Annotated Parse Tree Formatter — **Ahmed Shalaby** *(Depends on: `P3-1` | Parallel with `P3-2`, `P3-3`)*
+- [x] **P3-4:** Symbol Table Dump & Annotated Parse Tree Formatter — **Ahmed Shalaby** *(Depends on: `P3-1` | Parallel with `P3-2`, `P3-3`)*
   - Files: `src/semantic_formatter.py`, `src/main.py`, `tests/test_p3_formatter.py`
   - Scope: `format_scoped_symbol_table()` (all archived scopes), `format_annotated_tree()` (`[type=...]` and `[ref=...]`), `format_semantic_output()` (`Semantic Analysis Successful. Program is valid.` or errors), wire `--phase semantic`.
 

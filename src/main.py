@@ -5,6 +5,8 @@ from .formatter import format_output
 from .lexer import tokenize
 from .parse_formatter import format_parse_output
 from .parser import parse
+from .semantic_analyzer import analyze
+from .semantic_formatter import format_semantic_output
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -39,12 +41,6 @@ def main(argv: list[str] | None = None) -> int:
         output = format_parse_output(tree, lex_errors, parse_errors)
         has_errors = bool(lex_errors or parse_errors)
     else:
-        try:
-            from .semantic_analyzer import analyze
-            from .semantic_formatter import format_semantic_output
-        except ImportError:
-            print("Error: semantic phase is not available yet.", file=sys.stderr)
-            return 1
         result = analyze(source)
         output = format_semantic_output(result)
         has_errors = bool(result.lex_errors or result.parse_errors or result.semantic_errors)
