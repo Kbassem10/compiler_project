@@ -62,8 +62,7 @@ compiler_project/
 ├── report_phase2.pdf   # Phase 02 report (2 pages)
 ├── report_phase3.pdf   # Phase 03 report (1 page)
 ├── README.md
-├── docs/               # Notes + report source (repo only, not in the submission zip)
-└── AGENTS.md           # Developer/agent guide (repo only)
+└── docs/               # Notes + report source (repo only, not in the submission zip)
 ```
 
 ---
@@ -202,10 +201,9 @@ Abstract interface to traverse the source code character by character:
 
 ---
 
-## Task Roadmap & To-Do Checklist (For Humans & AI Agents)
+## Task Roadmap & To-Do Checklist
 
-> **Status Sync Rule:** Whenever a task is finished and tested, **both humans and AI agents MUST mark its checkbox `- [ ]` → `- [x]` below AND flip its status from `TODO` to `DONE` in `AGENTS.md` (Section 6).**
-> Tasks are sorted in strict dependency order. Tasks inside the same **Parallel Wave** touch different files and can be implemented **at the same time** with zero merge conflicts.
+Tasks are sorted in strict dependency order. Tasks inside the same **Parallel Wave** touch different files and can be implemented **at the same time** with zero merge conflicts.
 
 ### Phase 01 — Lexical Analysis (Completed)
 - [x] **P1-1:** Setup & Frozen Contracts — **Karim Bassem**
