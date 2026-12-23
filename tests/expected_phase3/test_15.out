@@ -1,0 +1,3 @@
+Semantic Error: Type mismatch at line 5, column 9. Variable 'age' is declared as int, but a String value was provided.
+Semantic Error: Condition in 'if' statement must be of type 'boolean', but got 'int' at line 6, column 13.
+Semantic Error: Undeclared variable 'total' at line 7, column 13.

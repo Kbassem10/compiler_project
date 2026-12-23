@@ -130,6 +130,26 @@ def test_empty_source_reports_error():
     assert "found 'EOF'" in parse_errors[0].message
 
 
+def test_recovery_never_gets_stuck():
+    # Each of these used to loop forever on the bad token
+    cases = [
+        ("class A { } }", "found '}'"),
+        ("int x; class A { }", "Expected 'class'"),
+        ("class A { if (x) { } }", "Expected 'member declaration'"),
+        ("class A { void f(int a int b) { } }", "Expected ')'"),
+        ("class A { void f(x y) { } }", "Expected ')'"),
+    ]
+    for src, expected in cases:
+        tree, lex_errors, parse_errors = parse(src)
+        assert lex_errors == []
+        assert expected in parse_errors[0].message
+
+    # Parsing continues with the next class after an extra '}'
+    tree, _, parse_errors = parse("class A { } } class B { }")
+    assert len(parse_errors) == 1
+    assert [c.rule for c in tree.children if isinstance(c, ParseNode)] == ["ClassDecl", "ClassDecl"]
+
+
 if __name__ == "__main__":
     test_parse_tree_and_errors_contracts()
     test_parser_helpers()
@@ -137,4 +157,5 @@ if __name__ == "__main__":
     test_multiple_classes_and_main_without_args()
     test_syntax_errors_and_recovery()
     test_empty_source_reports_error()
+    test_recovery_never_gets_stuck()
     print("All P2-1 core parser tests passed!")

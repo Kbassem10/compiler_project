@@ -88,7 +88,7 @@ Primary        -&gt; NUMBER | STRING | BOOLEAN("true"|"false")
 <h2>2. Parsing Technique: Recursive Descent</h2>
 <ul>
   <li><b>Direct 1-to-1 grammar mapping:</b> each non-terminal is one method (<code>parse_class_decl</code>, <code>parse_if_stmt</code>, <code>parse_additive</code>), making it simple to build and debug without parser generators.</li>
-  <li><b>LL with zero backtracking:</b> 1-token lookahead selects almost every rule; only <code>Member</code> (check for <code>(</code> after name) and <code>AssignStmt</code> (check for <code>=</code> after target) inspect one extra token.</li>
+  <li><b>No backtracking:</b> the current token selects almost every rule. <code>AssignStmt</code> looks further: one extra token for <code>x = e</code>, and past the matching <code>]</code> for <code>a[i] = e</code>, to see if <code>=</code> follows. No tokens are consumed while looking.</li>
   <li><b>Clear error context:</b> each method knows the exact token it expects and where to resume on error.</li>
 </ul>
 
@@ -128,7 +128,7 @@ Program
 <ul>
   <li><b>Detection:</b> <code>expect(type)</code> records <code>Syntax Error: Expected '&lt;expected&gt;' at line L, column C, but found '&lt;found&gt;'.</code> in an error list without crashing (Phase 01 lexical errors are reported first).</li>
   <li><b>Panic-mode recovery:</b> <code>synchronize()</code> skips tokens until a sync token (<code>;</code>, <code>}</code>, <code>if</code>, <code>while</code>, <code>for</code>, <code>return</code>, <code>class</code>, modifiers, type keywords, or <code>EOF</code>). It consumes <code>;</code> to start the next statement cleanly, and leaves <code>}</code> or starters for the enclosing rule.</li>
-  <li><b>Verification:</b> 13/13 golden cases in <code>tests/phase2_programs.txt</code> and all unit suites pass.</li>
+  <li><b>Verification:</b> 15/15 golden cases in <code>tests/phase2_programs.txt</code> and all unit suites pass.</li>
 </ul>
 
 <table border="0" cellspacing="0" cellpadding="0"><tr>

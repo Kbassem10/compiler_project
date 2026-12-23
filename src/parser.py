@@ -123,9 +123,9 @@ class Parser:
                 node.add(self.parse_class_decl())
             else:
                 self.error("class")
-                self.synchronize({TokenType.CLASS})
-                if self.check(TokenType.CLASS):
-                    node.add(self.parse_class_decl())
+                # Only 'class' can start here, so skip everything before it
+                while not self.is_at_end() and not self.check(TokenType.CLASS):
+                    self.advance()
 
         if self.check(TokenType.EOF):
             node.add(LeafNode(self.peek()))
@@ -166,6 +166,8 @@ class Parser:
                 node.add(self.parse_member())
             else:
                 self.error("member declaration")
+                # Skip the bad token first, or synchronize() could stop on it forever
+                self.advance()
                 self.synchronize()
         return node
 
