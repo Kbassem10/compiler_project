@@ -140,10 +140,10 @@ Commit everything first: the zips contain only committed files, so no caches or 
 git archive --format=zip --prefix=phase01-submission/ -o phase01-submission.zip 9b4613b src tests README.md report.pdf
 
 # Phase 02
-git archive --format=zip --prefix=phase02-submission/ -o phase02-submission.zip HEAD src tests README.md report_phase2.pdf
+git archive --format=zip --prefix=phase02-submission/ -o phase02-submission.zip HEAD src tests demo README.md report_phase2.pdf
 
 # Phase 03
-git archive --format=zip --prefix=phase03-submission/ -o phase03-submission.zip HEAD src tests README.md report_phase3.pdf
+git archive --format=zip --prefix=phase03-submission/ -o phase03-submission.zip HEAD src tests demo README.md report_phase3.pdf
 ```
 
 ---
