@@ -65,7 +65,7 @@ class App {
     }
 }
 
-### TEST 04: error - spec page 4 type mismatch sample
+### TEST 04: error - initializer type mismatch
 class Student {
     public static void main() {
         int age = "twenty";
@@ -198,5 +198,36 @@ class BadArrays {
 class Broken {
     public static void main() {
         int x = 10
+    }
+}
+
+### TEST 15: error - sample program from the spec (three errors)
+class Student {
+    public static void main() {
+        int age = 20;
+        String name = "Ali";
+        age = "Ali";
+        if (age) {
+            total = 5;
+        }
+    }
+}
+
+### TEST 16: error - duplicate method signature (overloads are allowed)
+class DupMethod {
+    public static void main() {
+        int a = add(1, 2);
+    }
+
+    public static int add(int a, int b) {
+        return a + b;
+    }
+
+    public static float add(float a, float b) {
+        return a + b;
+    }
+
+    public static int add(int x, int y) {
+        return x - y;
     }
 }

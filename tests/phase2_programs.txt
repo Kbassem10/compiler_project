@@ -131,3 +131,28 @@ class A {
 }
 
 ### TEST 13: error - empty program
+
+### TEST 14: error - missing condition in if and while
+class A {
+    public static void main() {
+        int x = 1;
+        if () {
+            x = 2;
+        }
+        while () {
+            x = 3;
+        }
+    }
+}
+
+### TEST 15: error - extra closing brace, next class is still parsed
+class A {
+    public static void main() {
+        int x = 1;
+    }
+    }
+}
+
+class B {
+    int y = ;
+}

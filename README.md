@@ -132,13 +132,19 @@ Index: 0, Name: x, Occurrences: 1:5
 
 ---
 
-## Submission (Phase 01)
+## Submission
 
-- Code frozen at commit `3065ffd` (all later commits change documentation only).
-- Build the zip from the latest commit (only tracked files, so no caches or local files get in):
+Commit everything first: the zips contain only committed files, so no caches or local files get in.
 
 ```bash
-git archive --format=zip --prefix=phase01-submission/ -o phase01-submission.zip HEAD src tests README.md report.pdf
+# Phase 01 (commit 9b4613b is the final Phase 01 version, before Phases 02 and 03 were added)
+git archive --format=zip --prefix=phase01-submission/ -o phase01-submission.zip 9b4613b src tests README.md report.pdf
+
+# Phase 02
+git archive --format=zip --prefix=phase02-submission/ -o phase02-submission.zip HEAD src tests README.md report_phase2.pdf
+
+# Phase 03
+git archive --format=zip --prefix=phase03-submission/ -o phase03-submission.zip HEAD src tests README.md report_phase3.pdf
 ```
 
 ---
@@ -235,7 +241,7 @@ Abstract interface to traverse the source code character by character:
 #### Wave 3 — Phase 02 QA, Report & Submission (Start Drafting Anytime; Final Run After `P2-2`, `P2-3`, `P2-4`)
 - [x] **P2-5:** Phase 02 Test Programs, Verification & Brief Report — **Omar Walid** *(Depends on: `P2-2`, `P2-3`, `P2-4` | Can run in parallel with `P3-1`)*
   - Files: `tests/phase2_programs.txt`, `tests/verify_phase2.py`, `tests/expected_phase2/`, `docs/report_phase2.html`, `report_phase2.pdf`
-  - Done: 13/13 golden programs (`python -X utf8 tests/verify_phase2.py`), `report_phase2.pdf` (2 A4 pages), `phase02-submission.zip` built from `main` with `git archive`.
+  - Done: 15/15 golden programs (`python -X utf8 tests/verify_phase2.py`), `report_phase2.pdf` (2 A4 pages), `phase02-submission.zip` built from `main` with `git archive`.
   - Scope: Valid + syntax-error test suite, end-to-end verification, 1–2 page Phase 02 report, and `phase02-submission.zip`.
 
 ---
@@ -261,5 +267,5 @@ Abstract interface to traverse the source code character by character:
 #### Wave 6 — Final Phase 03 QA, Report & Submission (After `P3-2`, `P3-3`, `P3-4`)
 - [x] **P3-5:** Phase 03 Test Programs, Verification & Brief Report — **Omar Walid** *(Depends on: `P3-2`, `P3-3`, `P3-4`)*
   - Files: `tests/phase3_programs.txt`, `tests/verify_phase3.py`, `tests/expected_phase3/`, `docs/report_phase3.html`, `report_phase3.pdf`
-  - Done: 14/14 golden programs (`python -X utf8 tests/verify_phase3.py`), `report_phase3.pdf` (1 A4 page); build `phase03-submission.zip` from committed `HEAD` with `git archive`.
+  - Done: 16/16 golden programs (`python -X utf8 tests/verify_phase3.py`), `report_phase3.pdf` (1 A4 page); build `phase03-submission.zip` from committed `HEAD` with `git archive`.
   - Scope: Valid + error test suite covering every semantic rule (incl. PDF Page 4 sample), end-to-end verification, 1–2 page Phase 03 report (documenting `+` String concat), and `phase03-submission.zip`.
