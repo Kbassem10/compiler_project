@@ -5,15 +5,15 @@ ARRAY_TYPES = {"int[]", "float[]", "boolean[]", "char[]", "String[]"}
 NUMERIC_TYPES = {"int", "float"}
 ERROR_TYPE = "<error>"
 
-
+# checks if the type name is a primitive type
 def is_numeric(type_name: str) -> bool:
     return type_name in NUMERIC_TYPES
 
-
+# checks if the type name is a primitive type or an array of primitive types
 def is_array_type(type_name: str) -> bool:
     return type_name.endswith("[]")
 
-
+# checks if the type name is a primitive type or an array of primitive types
 def element_type(type_name: str) -> str | None:
     if type_name.endswith("[]"):
         return type_name[:-2]

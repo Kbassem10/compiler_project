@@ -2,7 +2,7 @@ from abc import ABC, abstractmethod
 from src.errors import LexicalError
 
 
-class SourceCursor(ABC):
+class SourceCursor(ABC): #interface for cursor classes
     @abstractmethod
     def peek(self) -> str:
         """Returns current char, or '\0' at end."""
@@ -124,7 +124,7 @@ class FileCursor(SourceCursor):
         return None
 
 
-StringCursor = FileCursor
+StringCursor = FileCursor #alias
 
 
 def skip_whitespace_and_comments(cursor: SourceCursor) -> LexicalError | None:

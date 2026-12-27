@@ -36,39 +36,41 @@ class Parser:
         self.pos = 0
         self.errors: list[ParseError] = []
 
-    def peek(self) -> Token:
+    def peek(self) -> Token: # Get the current token without advancing
         if self.pos < len(self.tokens):
             return self.tokens[self.pos]
         return self.tokens[-1]
 
-    def peek_next(self) -> Token:
+    def peek_next(self) -> Token: # Get the next token without advancing
         if self.pos + 1 < len(self.tokens):
             return self.tokens[self.pos + 1]
         return self.tokens[-1]
 
-    def is_at_end(self) -> bool:
+    def is_at_end(self) -> bool: # Check if we've reached the end of the token list
         return self.peek().type is TokenType.EOF
 
-    def advance(self) -> Token:
+    def advance(self) -> Token: # Move to the next token and return the current one
         tok = self.peek()
         if not self.is_at_end():
             self.pos += 1
         return tok
 
-    def check(self, token_type: TokenType) -> bool:
+    def check(self, token_type: TokenType) -> bool: # Check if the current token matches the given type
         return self.peek().type is token_type
 
-    def match(self, *token_types: TokenType) -> Token | None:
+    def match(self, *token_types: TokenType) -> Token | None: # Check if the current token matches any of the given types and advance if it does
         if self.peek().type in token_types:
             return self.advance()
         return None
 
+    # Expect the current token to match the given type
     def expect(self, token_type: TokenType, expected: str | None = None) -> LeafNode | None:
         if self.check(token_type):
             return LeafNode(self.advance())
         self.error(expected or token_type.value)
         return None
 
+    # Report a syntax error for the expected token type and return a ParseError object
     def error(self, expected: str, tok: Token | None = None) -> ParseError:
         tok = tok or self.peek()
         found = "EOF" if tok.type is TokenType.EOF else tok.lexeme
@@ -80,6 +82,7 @@ class Parser:
         self.errors.append(err)
         return err
 
+    # Check if the given token is a base type like int, float, char, or string
     def is_base_type(self, tok: Token | None = None) -> bool:
         tok = tok or self.peek()
         if tok.type in BASE_TYPE_TOKENS:
@@ -87,6 +90,7 @@ class Parser:
         # "boolean", "true", and "false" all share TokenType.BOOLEAN in Phase 01
         return tok.type is TokenType.BOOLEAN and tok.lexeme == "boolean"
 
+    # Check if the given token is a synchronization token
     def is_sync_token(self, tok: Token, extra_stop: set[TokenType] | None = None) -> bool:
         if tok.type in SYNC_TOKENS:
             return True
@@ -96,6 +100,7 @@ class Parser:
             return True
         return False
 
+    # Synchronize the parser by advancing until a synchronization token is found
     def synchronize(self, extra_stop: set[TokenType] | None = None) -> None:
         while not self.is_at_end():
             if self.check(TokenType.SEMICOLON):
@@ -105,12 +110,14 @@ class Parser:
                 return
             self.advance()
 
+    # Check if the given token can start a member declaration (field or method)
     def _is_member_start(self, tok: Token) -> bool:
         return (
             tok.type in (TokenType.PUBLIC, TokenType.STATIC, TokenType.VOID)
             or self.is_base_type(tok)
         )
 
+    # Parse the entire program and return the root of the parse tree
     def parse_program(self) -> ParseNode:
         node = ParseNode("Program")
         if self.is_at_end():
@@ -118,7 +125,7 @@ class Parser:
             node.add(LeafNode(self.peek()))
             return node
 
-        while not self.is_at_end():
+        while not self.is_at_end(): # Parse all class declarations in the program
             if self.check(TokenType.CLASS):
                 node.add(self.parse_class_decl())
             else:
@@ -131,6 +138,7 @@ class Parser:
             node.add(LeafNode(self.peek()))
         return node
 
+    # Parse a class declaration and return the corresponding parse tree node
     def parse_class_decl(self) -> ParseNode:
         node = ParseNode("ClassDecl")
         cls_leaf = self.expect(TokenType.CLASS, "class")
@@ -309,6 +317,7 @@ class Parser:
             node.add(ident)
         return node
 
+    #mahmoud
     def parse_block(self) -> ParseNode:
         try:
             from .parser_statements import parse_block as _parse_block
@@ -317,6 +326,7 @@ class Parser:
         except ImportError:
             return self._fallback_block()
 
+    #ali
     def parse_expression(self) -> ParseNode:
         try:
             from .parser_expressions import parse_expression as _parse_expression

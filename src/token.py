@@ -2,7 +2,7 @@ from dataclasses import dataclass
 from .token_type import TokenType
 
 
-@dataclass(frozen=True)
+@dataclass(frozen=True) #to be not updated after creation
 class Token:
     type: TokenType
     lexeme: str

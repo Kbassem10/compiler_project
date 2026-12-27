@@ -1,5 +1,4 @@
 from dataclasses import dataclass
-
 from .errors import LexicalError, ParseError, SemanticError
 from .parse_tree import LeafNode, ParseNode
 from .parser import parse

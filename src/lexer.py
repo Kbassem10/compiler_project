@@ -1,5 +1,4 @@
 from collections.abc import Callable, Iterator
-
 from .cursor import FileCursor, SourceCursor, skip_whitespace_and_comments
 from .errors import LexicalError
 from .scanner_delimiters import scan_operator_or_delimiter
