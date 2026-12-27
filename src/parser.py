@@ -101,6 +101,7 @@ class Parser:
         return False
 
     # Synchronize the parser by advancing until a synchronization token is found
+    # Means it check if the current token is teh token that closes the current start token and move until it finds it
     def synchronize(self, extra_stop: set[TokenType] | None = None) -> None:
         while not self.is_at_end():
             if self.check(TokenType.SEMICOLON):
@@ -130,7 +131,7 @@ class Parser:
                 node.add(self.parse_class_decl())
             else:
                 self.error("class")
-                # Only 'class' can start here, so skip everything before it
+                # Skip tokens until the next class declaration or EOF to recover from the error
                 while not self.is_at_end() and not self.check(TokenType.CLASS):
                     self.advance()
 
@@ -152,6 +153,7 @@ class Parser:
         lcur = self.expect(TokenType.LCUR, "{")
         if lcur:
             node.add(lcur)
+        # If the next token is not a member start or '}', synchronize to find the next '{'
         elif not self._is_member_start(self.peek()) and not self.check(TokenType.RCUR):
             self.synchronize({TokenType.LCUR})
             if self.check(TokenType.LCUR):
@@ -163,7 +165,7 @@ class Parser:
         if rcur:
             node.add(rcur)
         return node
-
+    # Parse a list of member declarations (fields and methods) within a class
     def parse_member_list(self) -> ParseNode:
         node = ParseNode("MemberList")
         while not self.is_at_end() and not self.check(TokenType.RCUR):
@@ -183,7 +185,7 @@ class Parser:
         member = ParseNode("Member")
         modifiers = self.parse_modifiers()
 
-        if self.check(TokenType.VOID):
+        if self.check(TokenType.VOID): #if the member is a method with a void return type, parse it accordingly
             ret_type = ParseNode("ReturnType")
             ret_type.add(LeafNode(self.advance()))
             member.add(self._finish_method_decl(modifiers, ret_type))
@@ -191,7 +193,7 @@ class Parser:
 
         type_node = self.parse_type()
 
-        if self.check(TokenType.MAIN):
+        if self.check(TokenType.MAIN): #if the member is a method with a main return type, parse it accordingly
             ret_type = ParseNode("ReturnType")
             ret_type.add(type_node)
             name_node = ParseNode("MethodName")
@@ -199,8 +201,8 @@ class Parser:
             member.add(self._finish_method_decl(modifiers, ret_type, name_node))
             return member
 
-        ident_leaf = self.expect(TokenType.IDENTIFIER, "identifier")
-        if self.check(TokenType.LPAR):
+        ident_leaf = self.expect(TokenType.IDENTIFIER, "identifier") # Expect an identifier for the method name
+        if self.check(TokenType.LPAR): #if the member is a method with a return type, parse it accordingly
             ret_type = ParseNode("ReturnType")
             ret_type.add(type_node)
             name_node = ParseNode("MethodName")
@@ -226,7 +228,7 @@ class Parser:
 
         if self.check(TokenType.ASSIGN):
             field.add(LeafNode(self.advance()))
-            field.add(self.parse_expression())
+            field.add(self.parse_expression()) #ali part
 
         semi = self.expect(TokenType.SEMICOLON, ";")
         if semi:
@@ -259,7 +261,7 @@ class Parser:
         if rpar:
             method.add(rpar)
 
-        method.add(self.parse_block())
+        method.add(self.parse_block()) #mahmoud part
         return method
 
     def parse_modifiers(self) -> ParseNode:
