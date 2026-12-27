@@ -114,7 +114,7 @@ class SemanticAnalyzer:
         self._pass2_check_bodies()
         return self.errors
 
-    def _pass1_register_declarations(self) -> None:
+    def _pass1_register_declarations(self) -> None: # Register class, field, and method declarations in the symbol table
         for class_node in find_children(self.tree, "ClassDecl"):
             name_leaf = find_leaf(class_node, TokenType.IDENTIFIER)
             if name_leaf is None:
@@ -231,7 +231,7 @@ class SemanticAnalyzer:
 
         self._method_symbols[id(method_node)] = sym
 
-    def _check_main_entry_point(self) -> None:
+    def _check_main_entry_point(self) -> None: # Check that the program contains a valid 'public static void main' method
         for class_node in find_children(self.tree, "ClassDecl"):
             member_list = find_child(class_node, "MemberList")
             if member_list is None:
@@ -267,7 +267,7 @@ class SemanticAnalyzer:
         param_types = [ptype for ptype, _, _ in params]
         return param_types == [] or param_types == ["String[]"]
 
-    def _pass2_check_bodies(self) -> None:
+    def _pass2_check_bodies(self) -> None: # Check the bodies of methods and field initializers for semantic correctness
         for class_node in find_children(self.tree, "ClassDecl"):
             class_scope = self._class_scopes.get(id(class_node))
             name_leaf = find_leaf(class_node, TokenType.IDENTIFIER)
